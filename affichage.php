@@ -1,0 +1,203 @@
+<?php
+session_start();
+
+require "configue.php";
+
+$dateD = $_SESSION['dateD'] ?? null;
+$dateF = $_SESSION['dateF'] ?? null;
+
+if (!$dateD || !$dateF) {
+    header("Location:index.php");
+    exit;
+}
+
+/*
+    FIX IMPORTANT:
+    - status condition OK
+    - overlap logic OK
+    - but better safety with parentheses + clean query
+*/
+
+$sql = "SELECT * FROM rooms r 
+        WHERE r.status = 'disponible'
+        AND r.id NOT IN (
+            SELECT res.room_id 
+            FROM reservations res
+            WHERE (res.date_debut < :dateF
+            AND res.date_fin > :dateD)
+        )";
+
+$stmt = $conn->prepare($sql);
+$stmt->execute([
+    ':dateF' => $dateF,
+    ':dateD' => $dateD,
+]);
+
+$rooms = $stmt->fetchAll();
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Hotel | Luxury Stay</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #d4af37;
+            --dark: #1a1a1a;
+            --white: #ffffff;
+            --gray: #f4f4f4;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--gray);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+            url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            letter-spacing: 5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: -50px auto 80px;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .room-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+
+        .room-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .room-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .room-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-book {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--dark);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sky Hotel</h1>
+    <p>L'excellence au-dessus des nuages</p>
+</header>
+
+<div class="container">
+    <h2 class="section-title">Nos Chambres</h2>
+
+    <div class="rooms-grid">
+
+        <?php if (!empty($rooms)) : ?>
+
+            <?php foreach ($rooms as $room): ?>
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="<?= $room['image'] ?>" alt="">
+                    </div>
+
+                    <div class="room-content">
+                        <h3>Room <?= $room['numero'] ?> - <?= $room['type'] ?></h3>
+                        <p class="price"><?= $room['prix'] ?> DH</p>
+                        <a href="book.php?id=<?= $room['id'] ?>" class="btn-book">Book Now</a>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+
+        <?php else : ?>
+            <script>
+                alert('Aucune chambre disponible pour cette période');
+                window.location.href = "index.php";
+            </script>
+        <?php endif; ?>
+
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Sky Hotel - Tous droits réservés.</p>
+</footer>
+
+</body>
+</html>
