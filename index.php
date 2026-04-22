@@ -6,27 +6,17 @@ $error = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (isset($_POST['dateD']) && isset($_POST['dateF'])) {
-
         $dateD = $_POST['dateD'];
         $dateF = $_POST['dateF'];
 
-        $today = date('Y-m-d');
-
-        $d1 = new DateTime($dateD);
-        $d2 = new DateTime($dateF);
-        $dToday = new DateTime($today);
-
-        if ($d1 > $d2) {
+        if ($dateD > $dateF) {
             $error = "La date de départ doit être antérieure à la date d'arrivée.";
         } 
-        else if ($d1 < $dToday) {
+        else if ($dateD < date('Y-m-d')) {
             $error = "La date de départ doit être aujourd'hui ou dans le futur.";
         } 
         else {
-            $_SESSION['dateD'] = $dateD;
-            $_SESSION['dateF'] = $dateF;
-
-            header("Location: affichage.php");
+            header("Location: affichage.php?dateD=$dateD&dateF=$dateF");
             exit();
         }
     }
@@ -40,6 +30,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sky Hotel | Réservation</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+        <link rel="icon" type="image/png" href="photo/icon.png">
+
     <style>
         :root {
             --primary: #d4af37;
@@ -61,8 +53,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         .hero {
             height: 100vh;
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
-                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+           background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('photo/sky.png') center/cover no-repeat;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -164,10 +156,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 width: 100%;
             }
         }
+        .logo{
+            position: absolute;
+            top: 30px;
+            left: 20px;
+            width: 120px;
+        }
+        
     </style>
 </head>
 <body>
+    <header>
 
+    <img src="photo/icon.png" alt="Sky Hotel Logo" class="logo" width="120">
+    </header>
 <section class="hero">
     <div class="hero-content">
         <h1>Sky Hotel</h1>
@@ -196,7 +198,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     &copy; 2026 Sky Hotel - Design Moderne & Luxueux
 </footer>
 
-<?php if(!empty($error)): ?>
+<?php if($error): ?>
 <script>alert("<?= $error ?>");</script>
 <?php endif; ?>
 
