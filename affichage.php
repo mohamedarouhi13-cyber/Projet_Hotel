@@ -63,7 +63,7 @@ if (!$dateD || !$dateF) {
     <title>Sky Hotel | Luxury Stay</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="icon" type="image/png" href="photo/icon.png">
     <style>
         :root {
             --primary: #d4af37;
@@ -83,7 +83,7 @@ if (!$dateD || !$dateF) {
         body {
     background: 
         linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-        url('sky2.png') center/cover no-repeat fixed;
+        url('photo/sky2.png') center/cover no-repeat fixed;
 }
 
         header {
@@ -220,7 +220,7 @@ if (!$dateD || !$dateF) {
 <body>
 
 <header>
-<img src="icon.png" alt="Sky Hotel Logo" class="logo" width="120">
+<img src="photo/icon.png" alt="Sky Hotel Logo" class="logo" width="120">
     
 </header>
 
