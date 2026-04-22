@@ -146,6 +146,14 @@ $rooms = $stmt->fetchAll();
             color: var(--white);
             text-decoration: none;
             border-radius: 50px;
+            border: 1px solid transparent;
+            transition: 0.3s ease;
+        }
+
+        .btn-book:hover {
+            color: var(--primary);
+            background: var(--white);
+            border: 1px solid var(--primary);
         }
 
         footer {
@@ -179,7 +187,7 @@ $rooms = $stmt->fetchAll();
 
                     <div class="room-content">
                         <h3>Room <?= $room['numero'] ?> - <?= $room['type'] ?></h3>
-                        <p class="price"><?= $room['prix'] ?> DH</p>
+                        <p class="price"><?= $room['prix'] ?> DH / Nuit</p>
                         <a href="book.php?id=<?= $room['id'] ?>" class="btn-book">Book Now</a>
                     </div>
                 </div>
