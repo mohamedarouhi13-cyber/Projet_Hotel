@@ -6,20 +6,31 @@ require "configue.php";
 $dateD = $_SESSION['dateD'] ?? null;
 $dateF = $_SESSION['dateF'] ?? null;
 
-if (!$dateD || !$dateF) {
-    header("Location:index.php");
-    exit;
+$category = $_GET['category'];
+if($category == ''){
+        
+    $sql = "SELECT * FROM rooms r 
+            WHERE r.status = 'disponible'
+            AND r.id NOT IN (
+                SELECT res.room_id 
+                FROM reservations res
+                WHERE (res.date_debut < :dateF
+                AND res.date_fin > :dateD)
+            )";
+
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([
+        ':dateF' => $dateF,
+        ':dateD' => $dateD,
+    ]);
+
+    $rooms = $stmt->fetchAll();
 }
 
-/*
-    FIX IMPORTANT:
-    - status condition OK
-    - overlap logic OK
-    - but better safety with parentheses + clean query
-*/
-
+else{
+    
 $sql = "SELECT * FROM rooms r 
-        WHERE r.status = 'disponible'
+        WHERE r.status = 'disponible' AND type = :category
         AND r.id NOT IN (
             SELECT res.room_id 
             FROM reservations res
@@ -31,9 +42,17 @@ $stmt = $conn->prepare($sql);
 $stmt->execute([
     ':dateF' => $dateF,
     ':dateD' => $dateD,
+    ':category' => $category
 ]);
 
 $rooms = $stmt->fetchAll();
+}
+if (!$dateD || !$dateF) {
+    header("Location:index.php");
+    exit;
+}
+
+
 ?>
 
 <!DOCTYPE html>
@@ -98,6 +117,33 @@ $rooms = $stmt->fetchAll();
             font-size: 2rem;
             color: white;
         }
+.search-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.search-box select,
+.search-box button{
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    transition:0.3s;
+}
+
+.search-box button{
+    background-color:brown;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+
+.search-box button:hover{
+    background: linear-gradient(135deg, #4b2e1f, #8b5e3c, #c19a6b);
+    transform: translateY(-2px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
 
         .rooms-grid {
             display: grid;
@@ -111,6 +157,8 @@ $rooms = $stmt->fetchAll();
             overflow: hidden;
             box-shadow: 0 10px 20px rgba(0,0,0,0.08);
             transition: var(--transition);
+            max-width: 450px;
+            margin: auto;
         }
 
         .room-card:hover {
@@ -174,6 +222,20 @@ $rooms = $stmt->fetchAll();
 
 <div class="container">
     <h2 class="section-title">Nos Chambres</h2>
+
+    <form action="" method="GET" class="search-box">
+
+        <select name="category">
+            <option value="">All categories</option>
+            <option value="standard">Standard</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="suite">suite</option>
+            <option value="suite sky">suite sky</option>
+        </select>
+
+        <button type="submit">Search</button>
+
+    </form>
 
     <div class="rooms-grid">
 
