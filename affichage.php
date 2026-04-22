@@ -6,7 +6,7 @@ require "configue.php";
 $dateD = $_SESSION['dateD'] ?? null;
 $dateF = $_SESSION['dateF'] ?? null;
 
-$category = $_GET['category'];
+$category = $_GET['category']?? '';
 if($category == ''){
         
     $sql = "SELECT * FROM rooms r 
@@ -63,7 +63,7 @@ if (!$dateD || !$dateF) {
     <title>Sky Hotel | Luxury Stay</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
+    <link rel="icon" type="image/png" href="icon.png">
     <style>
         :root {
             --primary: #d4af37;
@@ -81,21 +81,25 @@ if (!$dateD || !$dateF) {
         }
 
         body {
-            background-color: var(--gray);
-            color: var(--dark);
-            line-height: 1.6;
-        }
+    background: 
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url('sky2.png') center/cover no-repeat fixed;
+}
 
         header {
-            height: 80vh;
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-            url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            height: 60vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             color: var(--white);
             text-align: center;
+        }
+        .logo{
+            position: absolute;
+            top: 30px;
+            left: 20px;
+            width: 120px;
         }
 
         header h1 {
@@ -117,33 +121,33 @@ if (!$dateD || !$dateF) {
             font-size: 2rem;
             color: white;
         }
-.search-box{
-    display:flex;
-    gap:10px;
-    margin-bottom:20px;
-}
+        .search-box{
+            display:flex;
+            gap:10px;
+            margin-bottom:20px;
+        }
 
-.search-box select,
-.search-box button{
-    padding:10px;
-    border-radius:8px;
-    border:1px solid #ccc;
-    transition:0.3s;
-}
+        .search-box select,
+        .search-box button{
+            padding:10px;
+            border-radius:8px;
+            border:1px solid linear-gradient(135deg, #4b2e1f, #8b5e3c, #c19a6b);
+            transition:0.3s;
+        }
 
-.search-box button{
-    background-color:brown;
-    color:white;
-    border:none;
-    cursor:pointer;
-}
+        .search-box button{
+            background-color:brown;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
 
 
-.search-box button:hover{
-    background: linear-gradient(135deg, #4b2e1f, #8b5e3c, #c19a6b);
-    transform: translateY(-2px);
-    box-shadow:0 5px 15px rgba(0,0,0,0.3);
-}
+        .search-box button:hover{
+            background: linear-gradient(135deg, #4b2e1f, #8b5e3c, #c19a6b);
+            transform: translateY(-2px);
+            box-shadow:0 5px 15px rgba(0,0,0,0.3);
+        }
 
         .rooms-grid {
             display: grid;
@@ -216,8 +220,8 @@ if (!$dateD || !$dateF) {
 <body>
 
 <header>
-    <h1>Sky Hotel</h1>
-    <p>L'excellence au-dessus des nuages</p>
+<img src="icon.png" alt="Sky Hotel Logo" class="logo" width="120">
+    
 </header>
 
 <div class="container">
@@ -225,7 +229,7 @@ if (!$dateD || !$dateF) {
 
     <form action="" method="GET" class="search-box">
 
-        <select name="category">
+        <select name="category" class="option">
             <option value="">All categories</option>
             <option value="standard">Standard</option>
             <option value="Deluxe">Deluxe</option>
