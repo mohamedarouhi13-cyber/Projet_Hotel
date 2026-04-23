@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $error = "La date de départ doit être aujourd'hui ou dans le futur.";
         } 
         else {
-            // Hna l-farq: khass n-sauvgardiw f SESSION bach affichage.php i-lqahom
+           
             $_SESSION['dateD'] = $dateD;
             $_SESSION['dateF'] = $dateF;
             
@@ -57,7 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         .hero {
             height: 100vh;
-            /* Rje3t lik l-background original dyalk */
+         
             background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
                         url('photo/sky3.png') center/cover no-repeat;
             display: flex;
@@ -125,7 +125,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             border-radius: 5px;
             font-weight: 600;
             cursor: pointer;
-            border: none; /* Bach may-banch cadre d-l-bouton */
+            border: none; 
         }
 
         .btn-search:hover {
