@@ -30,6 +30,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sky Hotel | Réservation</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="photo/icon.png">
+
     <style>
         :root {
             --primary: #d4af37;
@@ -109,54 +111,34 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             border-radius: 5px;
             font-size: 1rem;
             outline: none;
-            transition: var(--transition);
-        }
-
-        .input-group input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
         }
 
         .btn-search {
             background-color: var(--dark);
             color: var(--white);
             padding: 14px 40px;
-            border: 2px solid var(--dark);
             border-radius: 5px;
             font-weight: 600;
-            text-transform: uppercase;
             cursor: pointer;
-            transition: var(--transition);
-            min-width: 200px;
         }
 
         .btn-search:hover {
             background-color: var(--primary);
-            border-color: var(--primary);
-            transform: translateY(-2px);
         }
 
-        footer {
+        .logo{
             position: absolute;
-            bottom: 20px;
-            width: 100%;
-            text-align: center;
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.8rem;
-        }
-
-        @media (max-width: 768px) {
-            .search-form {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .btn-search {
-                width: 100%;
-            }
+            top: 30px;
+            left: 20px;
+            width: 120px;
         }
     </style>
 </head>
 <body>
+
+<header>
+    <img src="photo/icon.png" class="logo">
+</header>
 
 <section class="hero">
     <div class="hero-content">
@@ -164,26 +146,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <p>Vivez l'expérience du luxe absolu</p>
 
         <div class="search-container">
-            <form action="" method="POST" class="search-form">
+            <form method="POST" class="search-form">
                 
                 <div class="input-group">
-                    <label for="checkin">Date départ</label>
-                    <input type="date" id="checkin" name="dateD" required>
+                    <label>Date départ</label>
+                    <input type="date" name="dateD" required>
                 </div>
 
                 <div class="input-group">
-                    <label for="checkout">Date de d'arrivée</label>
-                    <input type="date" id="checkout" name="dateF" required>
+                    <label>Date d'arrivée</label>
+                    <input type="date" name="dateF" required>
                 </div>
 
-                <button type="submit" class="btn-search">Vérifier la disponibilité</button>
+                <button type="submit" class="btn-search">Vérifier</button>
             </form>
         </div>
     </div>
 </section>
 
 <footer>
-    &copy; 2026 Sky Hotel - Design Moderne & Luxueux
+    &copy; 2026 Sky Hotel
 </footer>
 
 <?php if($error): ?>
