@@ -10,25 +10,21 @@ if(!$dateD || !$dateF){
     exit;
 }
 
-// 1. Kan-akhdo l-category men l-URL (GET)
 $category = $_GET['category'] ?? '';
 
-// 2. Modif dyal SQL bach n-zidou l-filter
 $sql = "SELECT * FROM rooms r WHERE status = 'disponible' 
  AND r.id NOT IN (
     SELECT room_id FROM reservations
     WHERE date_debut < :dateF
     AND date_fin > :dateD
  )";
-
-// Ila khtar l-user chi category, n-zidouha f SQL
+£
 if ($category != '') {
     $sql .= " AND r.type = :category";
 }
 
 $stmt = $conn->prepare($sql);
 
-// 3. Bind dyal l-params
 $params = [
     ':dateF' => $dateF,
     ':dateD' => $dateD,
@@ -269,7 +265,6 @@ $rooms = $stmt->fetchAll();
                 <button type="submit" class="btn-filter">Filtrer</button>
             </form>
         </div>
-
         <h2 class="section-title">Nos Chambres</h2>
         
         <div class="rooms-grid">
