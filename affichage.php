@@ -18,7 +18,7 @@ $sql = "SELECT * FROM rooms r WHERE status = 'disponible'
     WHERE date_debut < :dateF
     AND date_fin > :dateD
  )";
-£
+
 if ($category != '') {
     $sql .= " AND r.type = :category";
 }

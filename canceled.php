@@ -1,3 +1,48 @@
+<?php
+session_start();
+require "configue.php";
+
+// if($_SERVER['REQUEST_METHOD']=='POST'){
+//     $email = $_POST['email'];
+//     $nom = $_POST['nom'];
+//     $tel = $_POST['tel'];
+    
+//     $sql = ("SELECT * FROM clients WHERE email = :email AND nom = :nom AND tel = :tel");
+//     $stmt = $conn->prepare($sql);
+//     $stmt->execute([
+//         ':email' => $email,
+//         ':nom' => $nom,
+//         ':tel' => $tel
+//     ]);
+//     $client = $stmt->fetch();
+//     $id_client = $client['id'];
+//     $sql = ("SELECT * FROM reservations WHERE client_id = :id ");
+//     $stmt = $conn->prepare($sql);
+//     $stmt->execute([
+//         ':id' => $client_id
+//     ]);
+//     $reservation = $stmt->fetchAll();
+//     $room_id = $reservation['room_id'];
+    
+//     if (!$email && !$nom && !$tel){
+ //    
+           
+
+
+//         header("location : index.php");
+//         exit();
+//     }
+//     $sql = ("SELECT * FROM rooms WHERE id = :id");
+//     $stmt = $conn->prepare($sql);
+//     $stmt->execute([
+//         ':id' => $room_id
+//     ]);
+//     $room = $stmt->fetchAll();
+
+// }
+
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -103,7 +148,7 @@
 <main class="container">
     <h1>Annuler une Réservation</h1>
 
-    <form action="cancel.php" method="POST">
+    <form action="cencel.php" method="POST">
 
         <div class="form-group">
             <label for="nom">Nom</label>
@@ -114,11 +159,18 @@
             <label for="email">Email</label>
             <input type="email" id="email" name="email" placeholder="john@gmail.com" required>
         </div>
-
+        
+        <div class="form-group">
+            <label for="tel">Tel</label>
+            <input type="tel" id="tel" name="tel" placeholder="0789466754" required>
+        </div>
         <button type="submit">Voir les réservations</button>
 
     </form>
+
 </main>
+
+
 
 </body>
 </html>
