@@ -118,7 +118,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         url('photo/sky3.png');
             background-size: cover;
         }
-
+        .logo{
+        position: absolute;
+        top: 30px;
+        left: 20px;
+        width: 120px;
+        }
         .booking-card {
             padding: 50px;
             border-radius: 20px;
@@ -158,6 +163,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </style>
 </head>
 <body>
+    <img src="photo/icon.png" class="logo">
 <?php if(isset($_SESSION['message'])){?>
         <script>
             alert(<?= json_encode($_SESSION['message']) ?>);
