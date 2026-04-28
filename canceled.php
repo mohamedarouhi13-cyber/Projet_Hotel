@@ -1,47 +1,6 @@
 <?php
 session_start();
 require "configue.php";
-
-// if($_SERVER['REQUEST_METHOD']=='POST'){
-//     $email = $_POST['email'];
-//     $nom = $_POST['nom'];
-//     $tel = $_POST['tel'];
-    
-//     $sql = ("SELECT * FROM clients WHERE email = :email AND nom = :nom AND tel = :tel");
-//     $stmt = $conn->prepare($sql);
-//     $stmt->execute([
-//         ':email' => $email,
-//         ':nom' => $nom,
-//         ':tel' => $tel
-//     ]);
-//     $client = $stmt->fetch();
-//     $id_client = $client['id'];
-//     $sql = ("SELECT * FROM reservations WHERE client_id = :id ");
-//     $stmt = $conn->prepare($sql);
-//     $stmt->execute([
-//         ':id' => $client_id
-//     ]);
-//     $reservation = $stmt->fetchAll();
-//     $room_id = $reservation['room_id'];
-    
-//     if (!$email && !$nom && !$tel){
- //    
-           
-
-
-//         header("location : index.php");
-//         exit();
-//     }
-//     $sql = ("SELECT * FROM rooms WHERE id = :id");
-//     $stmt = $conn->prepare($sql);
-//     $stmt->execute([
-//         ':id' => $room_id
-//     ]);
-//     $room = $stmt->fetchAll();
-
-// }
-
-
 ?>
 <!DOCTYPE html>
 <html lang="fr">
