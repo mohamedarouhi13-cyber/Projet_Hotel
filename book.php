@@ -104,6 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <title>Booking - Sky Hotel</title>
+    <link rel="icon" type="image/png" href="photo/icon.png">
     <style>
         body {
             margin: 0;
