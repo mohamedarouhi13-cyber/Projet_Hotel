@@ -8,15 +8,13 @@ if (!isset($_SESSION['username'])) {
 
 if ($_SERVER['REQUEST_METHOD'] == 'GET' && isset($_GET['id'])) {
     $id = $_GET['id'];
-    
-   
+ 
     $sql = "SELECT * FROM reservations WHERE id = :id";
     $stmt = $conn->prepare($sql);
     $stmt->execute([':id' => $id]); 
     $res = $stmt->fetch();
     
     if ($res) {
-        
         $sqlDelete = "DELETE FROM reservations WHERE id = :id"; 
         $stmtDelete = $conn->prepare($sqlDelete); 
         if ($stmtDelete->execute([':id' => $id])) {
