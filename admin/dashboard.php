@@ -170,6 +170,9 @@ $reservations = $stmt->fetchAll();
 
         .btn-edit:hover { background: var(--primary); color: black; border-color: var(--primary); }
         .btn-delete:hover { background: darkred; }
+        a{
+            text-decoration : none;
+        }
     </style>
 </head>
 <body>
@@ -210,7 +213,7 @@ $reservations = $stmt->fetchAll();
             </div>
             <div class="stat-card">
                 <h3>Revenu du mois</h3>
-                <p><?= $revenueMois ?>DH</p>
+                <p><?= $revenueMois ?? 0 ?> DH</p>
             </div>
         </section>
 
@@ -235,9 +238,13 @@ $reservations = $stmt->fetchAll();
                         <td><?= $res['room_num']?></td>
                         <td><?= $res['date_debut']?></td>
                         <td><?= $res['date_fin']?></td>
+                    
                         <td>
-                            <button class="btn-action btn-edit">Modifier</button>
-                            <button class="btn-action btn-delete">Annuler</button>
+
+                            <a href="modifier.php?id=<?= $res['res_id'] ?>" class="btn-action btn-edit">Modifier</a>
+                            <a href="Annuler.php?id=<?= $res['res_id'] ?>" 
+                            class="btn-action btn-delete" 
+                            onclick="return confirm('Voulez-vous vraiment annuler cette réservation ?')">Annuler</a>
                         </td>
                     </tr>
                 <?php endforeach;?>

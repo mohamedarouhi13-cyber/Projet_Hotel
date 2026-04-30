@@ -3,8 +3,8 @@ session_start();
 require "../configue.php";
 if($_SERVER['REQUEST_METHOD']== 'POST'){
 
-    $email = $_POST['email'];
-    $password =$_POST['password'];
+    $email = $_POST['email'] ??  null;
+    $password =$_POST['password'] ?? null;
 
     $sql = ("SELECT * FROM admin WHERE email = :email");
     $stmt = $conn->prepare($sql);
