@@ -38,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $dt = $stmt->fetchAll();
 
         foreach($dt as $res){
-            if($res['date_fin'] > $date_debut){
+            if($res['date_fin'] > $date_debut && $date_fin > $res['date_debut']){
                 echo "<script>alert('Vous avez déjà une réservation en cours');window.location='book.php';</script>";
                 exit();
             }
@@ -82,6 +82,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     VALUES (?, ?, ?, ?)
                 ");
                 $stmt->execute([$client_id,$room_id,$date_debut,$date_fin]);
+                session_unset();
+                session_destroy();
                 echo "<script>alert('votre reservations est bien faite');window.location='index.php';</script>";
                 exit();
             } else {
@@ -91,6 +93,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     VALUES (?, ?, ?, ?)
                 ");
                 $stmt->execute([$client['id'],$room_id,$date_debut,$date_fin]);
+                session_unset();
+                session_destroy();
                 echo "<script>alert('votre reservations est bien faite');window.location='index.php';</script>";
                 exit();
             }
