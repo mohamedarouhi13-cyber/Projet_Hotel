@@ -170,7 +170,6 @@ $reservations = $stmt->fetchAll();
 
         .btn-edit:hover { background: var(--primary); color: black; border-color: var(--primary); }
         .btn-delete:hover { background: darkred; }
-
     </style>
 </head>
 <body>
@@ -193,7 +192,7 @@ $reservations = $stmt->fetchAll();
 
     <main class="main-content">
         
-        <header class="header-top">
+        <header class="header-section">
             <h1>Vue d'ensemble</h1>
             <div class="user-profile">
         <span>Connecté en tant que <strong><?= $_SESSION['username']?></strong></span>
