@@ -109,62 +109,127 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <title>Booking - Sky Hotel</title>
     <link rel="icon" type="image/png" href="photo/icon.png">
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
-                        url('photo/sky3.png');
-            background-size: cover;
-        }
-        .logo{
+<style>
+    :root {
+        --primary-color: #ff9800; /* Orange */
+        --glass-bg: rgba(255, 255, 255, 0.1);
+        --white: #ffffff;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column; /* Bach nfar9o l-card 3la l-footer */
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                    url('photo/sky3.png') no-repeat center center fixed;
+        background-size: cover;
+        position: relative;
+    }
+
+    /* Logo Styling */
+    .logo {
         position: absolute;
-        top: 30px;
+        top: 20px;
         left: 20px;
-        width: 120px;
+        width: 100px;
+        height: auto;
+        z-index: 10;
+    }
+
+    /* Container dial l-booking */
+    .booking-card {
+        padding: 40px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3); /* Border r9i9 o transparent */
+        box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        width: 90%;
+        max-width: 450px;
+        color: var(--white);
+        text-align: center;
+        backdrop-filter: blur(15px); /* Effet Glassmorphism */
+        background: var(--glass-bg);
+        margin: 60px 0; /* Space bach mayt9at3ch m3a logo o footer */
+    }
+
+    .booking-card h2 {
+        margin-top: 0;
+        color: var(--primary-color);
+    }
+
+    /* Inputs */
+    input {
+        width: 100%;
+        padding: 12px 15px;
+        margin: 12px 0;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.4);
+        background: rgba(255,255,255,0.9);
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 5px var(--primary-color);
+    }
+
+    /* Button */
+    button {
+        width: 100%;
+        padding: 15px;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: transform 0.2s, background 0.3s;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #e68a00;
+        transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        color: rgba(255, 255, 255, 0.6);
+        text-align: center;
+        padding: 20px 0;
+        font-size: 0.85rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .logo {
+            position: relative;
+            top: 10px;
+            left: unset;
+            margin-bottom: 20px;
         }
+        
         .booking-card {
-            padding: 50px;
-            border-radius: 20px;
-            border: 3px solid #fff;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
-            width: 100%;
-            max-width: 550px;
-            color: white;
-            text-align: center;
-            backdrop-filter: blur(10px);
+            padding: 25px;
+            margin: 20px auto;
         }
 
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 8px;
-            border: none;
-            box-sizing: border-box;
+        body {
+            justify-content: flex-start; /* Bach f telfon n9dro n-scrolliw ila kan form twil */
+            padding-top: 20px;
         }
-
-        button {
-            width: 100%;
-            padding: 15px;
-            background: orange;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .message {
-            margin-bottom: 15px;
-            font-weight: bold;
-            color: yellow;
-        }
-    </style>
+    }
+</style>
 </head>
 <body>
     <img src="photo/icon.png" class="logo">
@@ -187,6 +252,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </form>
 
 </div>
-
+    <footer>
+        <p>&copy; 2026 Sky Hotel - Tous droits réservés.</p>
+    </footer>
 </body>
 </html>

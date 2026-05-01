@@ -45,203 +45,244 @@ $rooms = $stmt->fetchAll();
     <title>Sky Hotel | Luxury Stay</title>
     <link rel="icon" href="photo/icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #d4af37; 
-            --dark: #1a1a1a;
-            --white: #ffffff;
-            --gray: #f4f4f4;
-            --transition: all 0.3s ease-in-out;
+<style>
+    :root {
+        --primary: #d4af37; 
+        --dark: #1a1a1a;
+        --white: #ffffff;
+        --gray: #f4f4f4;
+        --transition: all 0.3s ease-in-out;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background-color: black;
+        color: var(--dark);
+        line-height: 1.6;
+        overflow-x: hidden; /* Empêche le scroll horizontal */
+    }
+
+    /* --- Header Section --- */
+    header {
+        min-height: 60vh;
+        height: 80vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                    url('photo/sky2.png') center/cover no-repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: var(--white);
+        text-align: center;
+        padding: 20px;
+    }
+
+    header h1 {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(2.5rem, 8vw, 5rem); /* S'adapte à la taille de l'écran */
+        letter-spacing: 5px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    header p {
+        font-size: clamp(0.9rem, 2vw, 1.2rem);
+        font-weight: 300;
+        letter-spacing: 2px;
+    }
+
+    .logo {
+        position: absolute;
+        top: 30px;
+        left: 20px;
+        width: 120px;
+        transition: var(--transition);
+    }
+
+    /* --- Container & Filters --- */
+    .container {
+        max-width: 1200px;
+        margin: -50px auto 80px; 
+        padding: 0 20px;
+    }
+
+    .filter-container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .filter-form {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap; /* Permet de passer à la ligne si besoin */
+        justify-content: center;
+    }
+
+    .filter-form select {
+        padding: 10px 20px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        outline: none;
+        font-family: 'Poppins';
+        min-width: 200px;
+    }
+
+    .btn-filter {
+        padding: 10px 25px;
+        background: var(--dark);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 600;
+    }
+
+    .btn-filter:hover {
+        background: var(--primary);
+    }   
+
+    /* --- Rooms Grid --- */
+    .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+        font-family: 'Cinzel', serif;
+        font-size: clamp(1.5rem, 5vw, 2rem);
+        color : white;
+    }
+
+    .rooms-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adapté aux écrans 320px */
+        gap: 30px;
+    }
+
+    .room-card {
+        background: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        transition: var(--transition);
+        width: 100%;
+    }
+
+    .room-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .room-image {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+    }
+
+    .room-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+    }
+
+    .room-content {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .room-content h3 {
+        font-family: 'Cinzel', serif;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+    .price {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+    }
+
+    .btn-book {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: var(--dark);
+        color: var(--white);
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        border: 2px solid var(--dark);
+        transition: var(--transition);
+    }
+
+    .btn-book:hover {
+        background-color: transparent;
+        color: var(--dark);
+        border-color: var(--primary);
+    }
+
+    /* --- Footer --- */
+    footer {
+        background: var(--dark);
+        color: var(--white);
+        text-align: center;
+        padding: 40px 20px;
+        font-size: 0.9rem;
+        border-top: 1px solid #333;
+    }
+
+    /* --- Media Queries (Responsive) --- */
+    @media (max-width: 768px) {
+        header { height: 60vh; }
+        
+        .logo {
+            position: relative !important;
+            top: 0 !important;
+            left: 0 !important;
+            margin: 0 auto 20px !important;
+            display: block;
+            width: 100px !important;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        .container { 
+            margin-top: 20px; 
+            padding: 0 15px;
         }
 
-        body {
-            background-color:black;
-            color: var(--dark);
-            line-height: 1.6;
+        .filter-form { 
+            flex-direction: column; 
+            width: 100%; 
         }
 
-        header {
-            height: 80vh;
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
-                        url('photo/sky2.png') center/cover no-repeat;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: var(--white);
-            text-align: center;
-        }
-
-        header h1 {
-            font-family: 'Cinzel', serif;
-            font-size: clamp(3rem, 8vw, 5rem);
-            letter-spacing: 5px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        header p {
-            font-size: 1.2rem;
-            font-weight: 300;
-            letter-spacing: 2px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: -50px auto 80px; 
-            padding: 0 20px;
-        }
-
-        .filter-container {
-            background: white;
-            padding: 20px 10px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            display: flex;
-            justify-content: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-
-        .filter-form {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .filter-form select {
-            padding: 10px 20px;
-            border-radius: 5px;
-            border: 1px solid #ddd;
-            outline: none;
-            font-family: 'Poppins';
-        }
-
-        .btn-filter {
-            padding: 10px 25px;
-            background: var(--dark);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn-filter:hover {
-            background: var(--primary);
-        }   
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 40px;
-            font-family: 'Cinzel', serif;
-            font-size: 2rem;
-            color : white;
+        .filter-form select, .btn-filter {
+            width: 100% !important; 
         }
 
         .rooms-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            gap: 20px;
         }
+    }
 
-        .room-card {
-            background: var(--white);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-            transition: var(--transition);
-            width: auto;
-            margin:auto;
-        }
-
-        .room-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-        }
-
-        .room-image {
-            width: 100%;
-            height: 250px;
-            overflow: hidden;
-        }
-
-        .room-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-
-        .room-card:hover .room-image img {
-            transform: scale(1.1);
-        }
-
-        .room-content {
-            padding: 20px;
-            text-align: center;
-        }
-
-        .room-content h3 {
-            font-family: 'Cinzel', serif;
-            margin-bottom: 10px;
-            font-size: 1.4rem;
-        }
-
-        .price {
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-        }
-
-        .btn-book {
-            display: inline-block;
-            padding: 12px 30px;
-            background-color: var(--dark);
-            color: var(--white);
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            border: 2px solid var(--dark);
-            transition: var(--transition);
-            cursor: pointer;
-        }
-
-        .btn-book:hover {
-            background-color: transparent;
-            color: var(--dark);
-            border-color: var(--primary);
-        }
-
-        footer {
-            background: var(--dark);
-            color: var(--white);
-            text-align: center;
-            padding: 40px 0;
-            font-size: 0.9rem;
-        }
-        .logo{
-            position: absolute;
-            top: 30px;
-            left: 20px;
-            width: 120px;
-        }
-
-        @media (max-width: 768px) {
-            header { height: 60vh; }
-            .container { margin-top: 20px; }
-            .filter-form { flex-direction: column; width: 100%; }
-        }
-    </style>
+    @media (max-width: 320px) {
+        header h1 { font-size: 2rem; }
+        .section-title { font-size: 1.4rem; }
+        .room-image { height: 200px; }
+        .room-content { padding: 15px; }
+    }
+</style>
 </head>
 <body>
 

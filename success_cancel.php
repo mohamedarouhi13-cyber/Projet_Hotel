@@ -82,7 +82,34 @@
             left: 20px;
             width: 120px;
         }
+        @media (max-width: 600px) {
+        .logo {
+            position: static; 
+            margin: 20px auto;
+            display: block;
+    }
+}
+    /* Empêche le scroll horizontal et rend les images flexibles */
+body {
+    overflow-x: hidden;
+}
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Fix pour le logo qui cache le texte sur mobile */
+@media (max-width: 768px) {
+    .logo {
+        position: relative !important; /* Il n'est plus au-dessus du texte */
+        top: 0 !important;
+        left: 0 !important;
+        margin: 20px auto !important;
+        display: block;
+        width: 100px !important;
+    }
+}
     </style>
 </head>
 <body>
