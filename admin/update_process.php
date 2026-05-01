@@ -2,26 +2,24 @@
 session_start();
 require "../configue.php";
 
-// Vérification de la session
+
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit();
 }
 
-// Initialisation des variables de message
 $error_msg = "";
+$res_id = $_POST['res_id'] ?? null;
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     
-    // 1. Récupération et sécurisation des données
-    $res_id     = $_POST['res_id'] ?? null;
     $room_num   = $_POST['room_number'] ?? null;
     $date_debut = $_POST['date_debut'] ?? null;
     $date_fin   = $_POST['date_fin'] ?? null;
 
     if ($res_id && $room_num && $date_debut && $date_fin) {
         try {
-            // 2. Vérifier si le numéro de chambre existe et chércher son ID
+
             $sqlRoom = "SELECT id FROM rooms WHERE numero = :num LIMIT 1";
             $stmtRoom = $conn->prepare($sqlRoom);
             $stmtRoom->execute([':num' => $room_num]);
@@ -30,32 +28,38 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if ($room) {
                 $real_room_id = $room['id'];
 
-                // 3. Exécuter la mise à jour
-                $sql = "UPDATE reservations 
-                        SET room_id = :room_id, 
-                            date_debut = :debut, 
-                            date_fin = :fin 
-                        WHERE id = :id";
-                
-                $stmt = $conn->prepare($sql);
-                $result = $stmt->execute([
-                    ':room_id' => $real_room_id,
-                    ':debut'   => $date_debut,
-                    ':fin'     => $date_fin,
-                    ':id'      => $res_id
-                ]);
+                if ($date_debut < $date_fin) {
+                    $sql = "UPDATE reservations 
+                            SET room_id = :room_id, 
+                                date_debut = :debut, 
+                                date_fin = :fin 
+                            WHERE id = :id";
+                    
+                    $stmt = $conn->prepare($sql);
+                    $result = $stmt->execute([
+                        ':room_id' => $real_room_id,
+                        ':debut'   => $date_debut,
+                        ':fin'     => $date_fin,
+                        ':id'      => $res_id
+                    ]);
 
-                if ($result) {
-                    // Succès : Redirection vers dashboard
-                    header("Location: dashboard.php?msg=update_success");
-                    exit();
+                    if ($result) {
+                        header("Location: dashboard.php?msg=update_success");
+                        exit();
+                    } else {
+                        $error_msg = "Erreur lors de la mise à jour.";
+                    }
                 } else {
-                    $error_msg = "Erreur lors de la mise à jour.";
+   
+                    echo "<script> 
+                            alert('Veuillez entrer une date logique !!');
+                            window.location.href='modifier.php?id=$res_id'; 
+                          </script>";
+                    exit();
                 }
             } else {
                 $error_msg = "Le numéro de chambre $room_num n'existe pas.";
             }
-
         } catch (PDOException $e) {
             $error_msg = "Erreur de base de données : " . $e->getMessage();
         }
@@ -63,11 +67,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $error_msg = "Veuillez remplir tous les champs.";
     }
 } else {
+  
     header("Location: dashboard.php");
     exit();
 }
-
-// Si on arrive ici, c'est qu'il y a eu une erreur
 ?>
 
 <!DOCTYPE html>
