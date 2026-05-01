@@ -5,7 +5,7 @@ if($_SERVER['REQUEST_METHOD']== 'POST'){
 
     $email = $_POST['email'] ??  null;
     $password =$_POST['password'] ?? null;
-
+    
     $sql = ("SELECT * FROM admin WHERE email = :email");
     $stmt = $conn->prepare($sql);
     $stmt->execute([':email' => $email]);
@@ -13,6 +13,7 @@ if($_SERVER['REQUEST_METHOD']== 'POST'){
     if($admin['email']){
        if(password_verify($password, $admin['password'])){
             $_SESSION['username'] = $admin['username'];
+            $_SESSION['email'] = $email;
             header("location: dashboard.php");
             exit();
 
