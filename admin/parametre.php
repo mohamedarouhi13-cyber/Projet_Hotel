@@ -1,3 +1,65 @@
+<?php
+session_start();
+require "../configue.php";
+if(!isset($_SESSION['username'])){
+    header("Location: login.php");
+    exit();
+}
+if($_SERVER['REQUEST_METHOD'] == 'POST'){
+    $ancien_pss = $_POST['ancien_pss'];
+    $nv_pss = $_POST['nv_pss'];
+    $vf_pss = $_POST['vf_pss'];
+    
+    if(empty($ancien_pss) || empty($nv_pss) || empty($vf_pss)) {
+        header("Location: parametre.php");
+        exit();
+    } 
+    $sql = ("SELECT * FROM admin WHERE email = :email");
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([':email'=> $_SESSION['email']]);
+    $admin = $stmt->fetch();
+
+    if($admin){
+        if(password_verify($ancien_pss, $admin['password'])){
+            if($nv_pss == $vf_pss){
+                $hash = password_hash($nv_pss, PASSWORD_DEFAULT);
+                $sql = ("UPDATE admin SET password = :pass WHERE email = :email");
+                $stmt = $conn->prepare($sql);
+                $stmt->execute([
+                    ':pass' => $hash,
+                    ':email' => $_SESSION['email']
+                    ]);
+                echo"<script> 
+                        alert('Mot de passe changer avec succées');
+                        window.location.href='dashboard.php';
+                     </script>";
+                exit();
+            }else{
+                echo"<script> 
+                        alert('Ereure de la validation de mot passe !!');
+                        window.location.href='parametre.php';
+                    </script>";
+                exit();
+            }
+        }else{
+            echo"<script> 
+                    alert('Mot de passe incorrect !!');
+                    window.location.href='parametre.php';
+                </script>";   
+            exit();        
+        }
+    }else{
+        echo"<script> 
+                alert('Email incorrect !!');
+                window.location.href='parametre.php';
+            </script>";   
+        exit(); 
+    }
+}
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -103,24 +165,20 @@
         <div class="settings-grid">
             <section class="settings-card">
                 <h2>Sécurité & Compte</h2>
-                <form>
-                    <div class="form-group">
-                        <label>Identifiant Administrateur</label>
-                        <input type="text" value="admin_sky">
-                    </div>
+                <form action="" method="POST">
                     <div class="form-group">
                         <label>Ancien mot de passe</label>
-                        <input type="password" placeholder="••••••••">
+                        <input type="password" name="ancien_pss" placeholder="••••••••">
                     </div>
                     <div class="form-group">
                         <label>Nouveau mot de passe</label>
-                        <input type="password" placeholder="Laisser vide pour ne pas changer">
+                        <input type="password" name="nv_pss" placeholder="Entre leneauveau mot de passe">
                     </div>
                     <div class="form-group">
                         <label>Confirmer le mot de passe</label>
-                        <input type="password" placeholder="Répéter le nouveau mot de passe">
+                        <input type="password" name="vf_pss" placeholder="Répéter le nouveau mot de passe">
                     </div>
-                    <button type="button" class="btn-save">Changer mes accès</button>
+                    <button type="submit" class="btn-save">Changer mes accès</button>
                 </form>
             </section>
 
