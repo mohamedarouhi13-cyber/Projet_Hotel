@@ -14,7 +14,6 @@ $room_num = "";
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
     
- 
     $sql = "SELECT r.*, c.nom as client_nom, rm.numero as room_num 
             FROM reservations r
             JOIN clients c ON r.client_id = c.id
@@ -146,6 +145,7 @@ if (isset($_GET['id'])) {
 <body>
 
     <div class="form-container">
+        
         <h2>Modifier Réservation</h2>
      
         <form action="update_process.php" method="POST">
