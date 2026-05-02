@@ -65,10 +65,10 @@ $rooms = $stmt->fetchAll();
         background-color: black;
         color: var(--dark);
         line-height: 1.6;
-        overflow-x: hidden; /* Empêche le scroll horizontal */
+        overflow-x: hidden;  
     }
 
-    /* --- Header Section --- */
+ 
     header {
         min-height: 60vh;
         height: 80vh;
@@ -105,7 +105,7 @@ $rooms = $stmt->fetchAll();
         transition: var(--transition);
     }
 
-    /* --- Container & Filters --- */
+   
     .container {
         max-width: 1200px;
         margin: -50px auto 80px; 
@@ -126,7 +126,7 @@ $rooms = $stmt->fetchAll();
         display: flex;
         gap: 15px;
         align-items: center;
-        flex-wrap: wrap; /* Permet de passer à la ligne si besoin */
+        flex-wrap: wrap;  
         justify-content: center;
     }
 
@@ -154,7 +154,7 @@ $rooms = $stmt->fetchAll();
         background: var(--primary);
     }   
 
-    /* --- Rooms Grid --- */
+     
     .section-title {
         text-align: center;
         margin-bottom: 40px;
@@ -165,12 +165,12 @@ $rooms = $stmt->fetchAll();
 
     .rooms-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adapté aux écrans 320px */
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
         gap: 30px;
     }
 
     .room-card {
-        background: var(--white);
+        background: var(--dark);
         border-radius: 15px;
         overflow: hidden;
         box-shadow: 0 10px 20px rgba(0,0,0,0.08);
@@ -199,6 +199,7 @@ $rooms = $stmt->fetchAll();
     .room-content {
         padding: 20px;
         text-align: center;
+        color:var(--white)
     }
 
     .room-content h3 {
@@ -217,8 +218,8 @@ $rooms = $stmt->fetchAll();
     .btn-book {
         display: inline-block;
         padding: 12px 30px;
-        background-color: var(--dark);
-        color: var(--white);
+        background-color: #CFA44A;
+        color: var(--dark);
         text-decoration: none;
         border-radius: 50px;
         font-weight: 600;
@@ -230,11 +231,10 @@ $rooms = $stmt->fetchAll();
 
     .btn-book:hover {
         background-color: transparent;
-        color: var(--dark);
+        color: var(--white);
         border-color: var(--primary);
     }
-
-    /* --- Footer --- */
+ 
     footer {
         background: var(--dark);
         color: var(--white);
@@ -243,8 +243,7 @@ $rooms = $stmt->fetchAll();
         font-size: 0.9rem;
         border-top: 1px solid #333;
     }
-
-    /* --- Media Queries (Responsive) --- */
+ 
     @media (max-width: 768px) {
         header { height: 60vh; }
         
