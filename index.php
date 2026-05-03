@@ -16,7 +16,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $error = "La date de départ doit être aujourd'hui ou dans le futur.";
         } 
         else {
-           
             $_SESSION['dateD'] = $dateD;
             $_SESSION['dateF'] = $dateF;
             

@@ -13,11 +13,11 @@ if(!$dateD || !$dateF){
 $category = $_GET['category'] ?? '';
 
 $sql = "SELECT * FROM rooms r WHERE status = 'disponible' 
- AND r.id NOT IN (
+    AND r.id NOT IN (
     SELECT room_id FROM reservations
     WHERE date_debut < :dateF
     AND date_fin > :dateD
- )";
+    )";
 
 if ($category != '') {
     $sql .= " AND r.type = :category";
