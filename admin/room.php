@@ -1,6 +1,10 @@
 <?php
 session_start();
 require "../configue.php";
+if(!isset($_SESSION['username'])){
+    header("Location: login.php");
+    exit();
+}
 if (isset($_POST['add_room'])) {
     $stmt = $conn->prepare("
         INSERT INTO rooms (numero, type, prix, image, status)
