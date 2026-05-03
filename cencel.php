@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $nom   = trim($_POST['nom']);
     $tel   = trim($_POST['tel']);
 
- 
+
     $sql = "SELECT * FROM clients 
             WHERE email = :email AND nom = :nom AND telephone = :tel";
 
