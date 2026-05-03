@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $nom   = trim($_POST['nom']);
     $tel   = trim($_POST['tel']);
 
-    // client
+ 
     $sql = "SELECT * FROM clients 
             WHERE email = :email AND nom = :nom AND telephone = :tel";
 
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         exit();
     }
 
-    // reservations + rooms
+
     $sql = "SELECT reservations.*, 
                    rooms.image AS room_image, 
                    rooms.prix AS room_prix
@@ -67,156 +67,208 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <title>Annulation</title>
     <link rel="icon" type="image/png" href="photo/icon.png">
-
-    <style>
+<style>
+/* --- Variables o l-Alwan --- */
 :root {
---bg-overlay: rgba(0, 0, 0, 0.75);
---primary: #ff3b3b;
---text: #ffffff;
---radius: 12px;
+    --bg-overlay: rgba(0, 0, 0, 0.9);
+    --primary: #ff3b3b;
+    --text: #ffffff;
+    --accent: #ff9800;
 }
 
-* {
-    box-sizing: border-box;
+/* --- Tashi7at l-Asas --- */
+* { 
+    box-sizing: border-box; 
 }
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     min-height: 100vh;
     display: flex;
-    justify-content: center;
+    flex-direction: column; /*[cite: 7] */
     align-items: center;
-    padding: 20px;
-    background: url('photo/sky2.png') center/cover no-repeat;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('photo/sky2.png') center/cover no-repeat fixed;
     color: var(--text);
+    overflow-x: hidden;
 }
+
+/* --- Header o Logo --- */
+.logo {
+    width: 100px;
+    margin: 20px auto;
+    display: block; /*[cite: 7] */
+}
+
+/* --- Container dial l-Jadwal --- */
 .container {
-    width: 100%;
-    max-width: 400px;
+    width: 95%; /*[cite: 7] */
+    max-width: 1000px; /* Bach tkon was3a f PC[cite: 7] */
     background: var(--bg-overlay);
-    padding: 30px;
-    border-radius: 40px;
-    backdrop-filter: blur(5px);
-}
-
-.table-container {
-    max-width: 900px;
+    padding: 25px;
     border-radius: 20px;
+    backdrop-filter: blur(10px); /* Effet Glassmorphism[cite: 7] */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
 }
 
-h2 {
-    text-align: center;
-    margin-bottom: 20px;
-}
+h1 { font-size: 1.4rem; color: var(--accent); text-align: center; }
+h2 { font-size: 1.1rem; text-align: center; opacity: 0.8; margin-bottom: 20px; }
 
-
+/* --- Style dial l-Table --- */
 table {
-    width: 100%;
+    width: 100%; /*[cite: 7] */
     border-collapse: collapse;
-    overflow: hidden;
-    border-radius: 15px;
+    margin-top: 10px;
 }
-
 
 th {
-    background: var(--primary);
-    padding: 12px;
+    background: var(--primary); /*[cite: 7] */
+    padding: 15px;
+    text-align: center;
     font-size: 14px;
+    text-transform: uppercase;
 }
-
 
 td {
+    padding: 15px;
     text-align: center;
-    padding: 10px;
-    background: rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    vertical-align: middle;
 }
-
-
-tr:hover td {
-    background: rgba(255,255,255,0.1);
-}
-
 
 td img {
-    width: 100px;
-    height: 70px;
+    width: 90px;
+    height: 65px;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
 }
 
-
-.btn-delete {
-    display: inline-block;
-    padding: 8px 12px;
+/* --- Bouton dial Annulation --- */
+.btn-cancel {
     background: var(--primary);
     color: white;
-    border-radius: 20px;
+    padding: 10px 20px;
+    border-radius: 5px;
     text-decoration: none;
-    font-size: 13px;
-    transition: 0.3s;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s; /*[cite: 7] */
 }
 
-.btn-delete:hover {
-    background: darkred;
+.btn-cancel:hover {
+    background: #b30000;
+    transform: scale(1.05);
 }
 
+/* --- Footer Identique --- */
+footer {
+    background: #1a1a1a; /* Lon ghame9 b7al book.php[cite: 7] */
+    color: white;  
+    text-align: center;  
+    padding: 30px 0;  
+    font-size: 0.9rem;  
+    width: 100%;  
+    margin-top: auto; /* Dima l-teht[cite: 7] */
+}
 
-@media (max-width: 768px) {
-    table {
-        font-size: 12px;
+/* --- Responsive Design (Mobile) --- */
+@media (max-width: 700px) {
+    table thead { display: none; } /* Khbi l-header f mobile[cite: 7] */
+
+    table, tbody, tr, td {
+        display: block;
+        width: 100%;
     }
 
-    td img {
-        width: 70px;
-        height: 50px;
+    tr {
+        margin-bottom: 20px;
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 15px;
+        background: rgba(255,255,255,0.05);
+        padding: 10px;
     }
+
+    td {
+        text-align: right; 
+        padding-left: 50%;
+        position: relative;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    td::before {
+        content: attr(data-label); /* Zid l-label mn data-label attribute[cite: 7] */
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        text-align: left;
+        font-weight: bold;
+        color: var(--accent);
+    }
+
+    td:last-child { border-bottom: none; text-align: center; padding-left: 15px; }
+    
+    td img { width: 120px; height: 80px; }
+    
+    .btn-cancel { width: 100%; }
 }
 
-.logo{
-position: absolute;
-top: 30px;
-left: 20px;
-width: 120px;
+@media (max-width: 400px) {
+    h1 { font-size: 1.2rem; }
+    td { font-size: 0.85rem; }
 }
-    </style>
+</style>
 </head>
-<body>
-<img src="photo/icon.png" class="logo">
-<br><br>
-<div class="container table-container">
-    <h1>bonjour <?= $client['nom'] ?></h1>
-<h2>Mes Réservations</h2>
+<body><header>
+    <img src="photo/icon.png" class="logo">
+</header>
 
-<table border="1">
-    <tr>
-        <th>Image</th>
-        <th>Prix</th>
-        <th>Date Début</th>
-        <th>Date Fin</th>
-        <th>Action</th>
-    </tr>
+<div class="container">
+    <h1>Bonjour, <?= htmlspecialchars($client['nom']) ?></h1>
+    <h2>Mes Réservations</h2>
 
-<?php if (!empty($reservation)): ?>
-    <?php foreach ($reservation as $res): ?>
-        <tr>
-            <td>
-                <img src="<?= $res['room_image'] ?>" width="100">
-            </td>
-            <td><?= $res['room_prix'] ?> DH</td>
-            <td><?= $res['date_debut'] ?></td>
-            <td><?= $res['date_fin'] ?></td>
-            <td>
-                <a href="?delete_id=<?= $res['id'] ?>" 
-                   onclick="return confirm('Supprimer cette réservation ?')">
-                    Annuler
-                </a>
-            </td>
-        </tr>
-    <?php endforeach; ?>
-<?php endif; ?>
-
-</table>
+    <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Prix</th>
+                <th>Date Début</th>
+                <th>Date Fin</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php if (!empty($reservation)): ?>
+            <?php foreach ($reservation as $res): ?>
+                <tr>
+                    <td data-label="Image">
+                        <img src="<?= $res['room_image'] ?>" alt="Room">
+                    </td>
+                    <td data-label="Prix" style="color: var(--accent); font-weight: bold;">
+                        <?= $res['room_prix'] ?> DH
+                    </td>
+                    <td data-label="Date Début"><?= $res['date_debut'] ?></td>
+                    <td data-label="Date Fin"><?= $res['date_fin'] ?></td>
+                    <td data-label="Action">
+                        <a href="?delete_id=<?= $res['id'] ?>" 
+                           class="btn-cancel"
+                           onclick="return confirm('Supprimer cette réservation ?')">
+                            Annuler
+                        </a>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <tr><td colspan="5">Aucune réservation.</td></tr>
+        <?php endif; ?>
+        </tbody>
+    </table>
 </div>
+    <footer>
+        <p>&copy; 2026 Sky Hotel - Tous droits réservés.</p>
+    </footer>
 </body>
 </html>

@@ -1,0 +1,182 @@
+<?php
+session_start();
+require "../configue.php"; 
+
+if (!isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit();
+}
+
+$res = null;
+$client_nom = "";
+$room_num = "";
+
+if (isset($_GET['id'])) {
+    $id = $_GET['id'];
+    
+    $sql = "SELECT r.*, c.nom as client_nom, rm.numero as room_num 
+            FROM reservations r
+            JOIN clients c ON r.client_id = c.id
+            JOIN rooms rm ON r.room_id = rm.id
+            WHERE r.id = :id";
+            
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([':id' => $id]); 
+    $res = $stmt->fetch();
+
+    if (!$res) {
+        header("Location: dashboard.php");
+        exit();
+    }
+} else {
+    header("Location: dashboard.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier Réservation | Sky Hotel</title>
+    <link rel="icon" type="image/png" href="../photo/icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --bg-dark: #0a0a0a;
+            --card-bg: #151515;
+            --text-light: #e0e0e0;
+            --text-muted: #a0a0a0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            border: 1px solid #222;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .form-container h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #0d0d0d;
+            color: white;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .readonly-field {
+            background: #1a1a1a !important;
+            color: #777 !important;
+            cursor: not-allowed;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: black;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1); 
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        
+        <h2>Modifier Réservation</h2>
+     
+        <form action="update_process.php" method="POST">
+
+            <input type="hidden" name="res_id" value="<?= $res['id'] ?>">
+
+            <div class="form-group">
+                <label for="client">Nom du Client</label>
+                <input type="text" id="client" class="readonly-field" value="<?= htmlspecialchars($res['client_nom']) ?>" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="room_number">Numéro de Chambre</label>
+             
+                <input type="number" id="room_number" name="room_number" value="<?= htmlspecialchars($res['room_num']) ?>">
+            </div>
+
+            <div class="form-group">
+                <label for="date_debut">Date d'arrivée</label>
+                <input type="date" id="date_debut" name="date_debut" value="<?= $res['date_debut'] ?>">
+            </div>
+
+            <div class="form-group">
+                <label for="date_fin">Date de départ</label>
+                <input type="date" id="date_fin" name="date_fin" value="<?= $res['date_fin'] ?>">
+            </div>
+
+            <button type="submit" class="btn-submit">Enregistrer les modifications</button>
+            <a href="dashboard.php" class="btn-back">Annuler et retourner au tableau de bord</a>
+        </form>
+    </div>
+
+</body>
+</html>

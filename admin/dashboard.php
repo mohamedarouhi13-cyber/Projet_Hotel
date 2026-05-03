@@ -1,10 +1,58 @@
+<?php
+session_start();
+require "../configue.php";
+if(!isset($_SESSION['username'])){
+    header("Location: login.php");
+    exit();
+}
+$sql = ("SELECT COUNT(*) AS total FROM reservations WHERE date_debut >= CURDATE()");
+$stmt = $conn->prepare($sql);
+$stmt->execute();
+$resultat = $stmt->fetch();
+$nbr_resultat = $resultat['total'] ?? 0;
+
+
+$sql = ("SELECT COUNT(*) AS total FROM rooms WHERE status = 'disponible'");
+$stmt = $conn->prepare($sql);
+$stmt->execute();
+$rooms_nb = $stmt->fetch();
+$nbr_rooms = $rooms_nb['total'] ?? 0;
+
+$sql = ("SELECT SUM(rooms.prix * DATEDIFF(reservations.date_fin, reservations.date_debut)) AS ttl_prix 
+        FROM reservations 
+        JOIN rooms ON reservations.room_id = rooms.id 
+        WHERE reservations.date_debut >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)");
+$stmt = $conn->prepare($sql);
+$stmt->execute();
+$revenue = $stmt->fetch();
+$revenueMois = $revenue['ttl_prix'];
+
+$sql = "SELECT 
+            r.id AS res_id, 
+            c.nom AS client_nom, 
+            rm.numero AS room_num, 
+            r.date_debut, 
+            r.date_fin 
+        FROM reservations r
+        JOIN clients c ON r.client_id = c.id
+        JOIN rooms rm ON r.room_id = rm.id
+        ORDER BY r.id DESC 
+        LIMIT 10";
+
+$stmt = $conn->prepare($sql);
+$stmt->execute();
+$reservations = $stmt->fetchAll();
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sky Hotel | Administration Dashboard</title>
-    <link rel="icon" type="image/png" href="photo/icon.png">
+    <link rel="icon" type="image/png" href="../photo/icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
@@ -122,6 +170,9 @@
 
         .btn-edit:hover { background: var(--primary); color: black; border-color: var(--primary); }
         .btn-delete:hover { background: darkred; }
+        a{
+            text-decoration : none;
+        }
 
     </style>
 </head>
@@ -145,25 +196,25 @@
 
     <main class="main-content">
         
-        <header class="header-top">
+        <header class="header-section">
             <h1>Vue d'ensemble</h1>
             <div class="user-profile">
-                <span>Connecté en tant que <strong>Administrateur</strong></span>
+        <span>Connecté en tant que <strong><?= $_SESSION['username']?></strong></span>
             </div>
         </header>
 
         <section class="stats-grid">
             <div class="stat-card">
                 <h3>Réservations Actives</h3>
-                <p>24</p>
+                <p><?= $nbr_resultat ?></p>
             </div>
             <div class="stat-card">
-                <h3>Chambres Libres</h3>
-                <p>12</p>
+                <h3>Chambres disponibles</h3>
+                <p><?= $rooms_nb['total']?></p>
             </div>
             <div class="stat-card">
                 <h3>Revenu du mois</h3>
-                <p>45 800 DH</p>
+                <p><?= $revenueMois ?? 0 ?> DH</p>
             </div>
         </section>
 
@@ -177,35 +228,27 @@
                         <th>Chambre</th>
                         <th>Arrivée</th>
                         <th>Départ</th>
-                        <th>Statut</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
+                <?php foreach($reservations as $res):?>
                     <tr>
-                        <td>#RES-1042</td>
-                        <td>Amine Benali</td>
-                        <td>Suite Sky - N°501</td>
-                        <td>12/05/2026</td>
-                        <td>15/05/2026</td>
-                        <td><span class="badge badge-success">Confirmée</span></td>
+                        <td>#<?=$res['res_id'] ?></td>
+                        <td><?= $res['client_nom']?></td>
+                        <td><?= $res['room_num']?></td>
+                        <td><?= $res['date_debut']?></td>
+                        <td><?= $res['date_fin']?></td>
+                    
                         <td>
-                            <button class="btn-action btn-edit">Modifier</button>
-                            <button class="btn-action btn-delete">Annuler</button>
+
+                            <a href="modifier.php?id=<?= $res['res_id'] ?>" class="btn-action btn-edit">Modifier</a>
+                            <a href="Annuler.php?id=<?= $res['res_id'] ?>" 
+                            class="btn-action btn-delete" 
+                            onclick="return confirm('Voulez-vous vraiment annuler cette réservation ?')">Annuler</a>
                         </td>
                     </tr>
-                    <tr>
-                        <td>#RES-1043</td>
-                        <td>Sara Lahlou</td>
-                        <td>Deluxe - N°305</td>
-                        <td>14/05/2026</td>
-                        <td>16/05/2026</td>
-                        <td><span class="badge badge-warning">En attente</span></td>
-                        <td>
-                            <button class="btn-action btn-edit">Modifier</button>
-                            <button class="btn-action btn-delete">Annuler</button>
-                        </td>
-                    </tr>
+                <?php endforeach;?>
                 </tbody>
             </table>
         </section>
