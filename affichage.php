@@ -2,6 +2,10 @@
 session_start();
 
 require "configue.php";
+if(!isset($dateD)|| !isset($dateF)){
+    header("Location: index.php");
+    exit();
+}
 $dateD = $_SESSION['dateD'] ?? null ;
 $dateF = $_SESSION['dateF'] ?? null ;
 

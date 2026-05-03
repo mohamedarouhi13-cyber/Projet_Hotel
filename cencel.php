@@ -1,7 +1,10 @@
 <?php
 session_start();
 require "configue.php";
-
+if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+    header("Location: canceled.php");
+    exit();
+}
 
 if (isset($_GET['delete_id'])) {
     $id = $_GET['delete_id'];
