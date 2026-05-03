@@ -2,26 +2,32 @@
 session_start();
 
 $error = "";
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    if (isset($_POST['dateD']) && isset($_POST['dateF'])) {
+    if (!empty($_POST['dateD']) && !empty($_POST['dateF'])) {
 
         $dateD = $_POST['dateD'];
         $dateF = $_POST['dateF'];
 
-        if (strtotime($dateD) > strtotime($dateF)) {
+        if (strtotime($dateD) >= strtotime($dateF)) {
             $error = "La date de départ doit être avant la date d'arrivée.";
         } 
         else if (strtotime($dateD) < strtotime(date('Y-m-d'))) {
             $error = "La date de départ doit être aujourd'hui ou dans le futur.";
         } 
         else {
+          
             $_SESSION['dateD'] = $dateD;
             $_SESSION['dateF'] = $dateF;
+            $_SESSION['validated'] = true; 
+            $_SESSION['time'] = time();  
             
             header("Location: affichage.php");
             exit();
         }
+    } else {
+        $error = "Veuillez remplir toutes les dates.";
     }
 }
 ?>

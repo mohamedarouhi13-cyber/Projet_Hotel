@@ -2,14 +2,27 @@
 session_start();
 
 require "configue.php";
-if(!isset($dateD)|| !isset($dateF)){
+
+if(
+    !isset($_SESSION['validated']) ||
+    empty($_SESSION['dateD']) ||
+    empty($_SESSION['dateF'])
+){
     header("Location: index.php");
     exit();
 }
+
+if(time() - $_SESSION['time'] > 300){
+    session_unset();
+    session_destroy();
+    header("Location: index.php");
+    exit();
+}
+
 $dateD = $_SESSION['dateD'] ?? null ;
 $dateF = $_SESSION['dateF'] ?? null ;
 
-if(!$dateD || !$dateF){
+if(!isset($dateD) || !isset($dateF)){
     header("Location:index.php");
     exit;
 }
