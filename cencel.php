@@ -1,73 +1,64 @@
 <?php
 session_start();
 require "configue.php";
-if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-    header("Location: canceled.php");
-    exit();
-}
 
-if (isset($_GET['delete_id'])) {
+ 
+if (isset($_GET['delete_id']) && isset($_SESSION['current_client_id'])) {
     $id = $_GET['delete_id'];
-
-    $sql = "DELETE FROM reservations WHERE id = :id";
+    $client_id = $_SESSION['current_client_id'];  
+ 
+    $sql = "DELETE FROM reservations WHERE id = :id AND client_id = :c_id";
     $stmt = $conn->prepare($sql);
-    $stmt->execute([':id' => $id]);
+    $stmt->execute([
+        ':id' => $id,
+        ':c_id' => $client_id
+    ]);
 
     echo "<script>alert('Réservation supprimée');window.location='index.php';</script>";
     exit();
 }
-
-
+ 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' && !isset($_GET['delete_id'])) {
+    header("Location: index.php");
+    exit();
+}
+ 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-
     $email = trim($_POST['email']);
     $nom   = trim($_POST['nom']);
     $tel   = trim($_POST['tel']);
 
-
-    $sql = "SELECT * FROM clients 
-            WHERE email = :email AND nom = :nom AND telephone = :tel";
-
+    $sql = "SELECT * FROM clients WHERE email = :email AND nom = :nom AND telephone = :tel";
     $stmt = $conn->prepare($sql);
-    $stmt->execute([
-        ':email' => $email,
-        ':nom'   => $nom,
-        ':tel'   => $tel
-    ]);
-
+    $stmt->execute([':email' => $email, ':nom' => $nom, ':tel' => $tel]);
     $client = $stmt->fetch();
 
     if (!$client) {
         echo "<script>alert('Client non trouvé');window.location='index.php';</script>";
         exit();
     }
+ 
+    $_SESSION['current_client_id'] = $client['id'];
 
-
-    $sql = "SELECT reservations.*, 
-                   rooms.image AS room_image, 
-                   rooms.prix AS room_prix
+    $sql = "SELECT reservations.*, rooms.image AS room_image, rooms.prix AS room_prix
             FROM reservations
             JOIN rooms ON reservations.room_id = rooms.id
             WHERE reservations.client_id = :id";
-
     $stmt = $conn->prepare($sql);
-    $stmt->execute([
-        ':id' => $client['id']
-    ]);
-
+    $stmt->execute([':id' => $client['id']]);
     $reservation = $stmt->fetchAll();
 
     if (!$reservation) {
-        echo "<script>alert('Aucune réservation');window.location='index.php';</script>";
+        echo "<script>alert('Aucune réservation trouvée');window.location='index.php';</script>";
         exit();
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Annulation</title>
     <link rel="icon" type="image/png" href="photo/icon.png">
 <style>

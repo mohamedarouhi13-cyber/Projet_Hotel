@@ -11,7 +11,6 @@ $stmt->execute();
 $resultat = $stmt->fetch();
 $nbr_resultat = $resultat['total'] ?? 0;
 
-
 $sql = ("SELECT COUNT(*) AS total FROM rooms WHERE status = 'disponible'");
 $stmt = $conn->prepare($sql);
 $stmt->execute();
@@ -42,8 +41,6 @@ $sql = "SELECT
 $stmt = $conn->prepare($sql);
 $stmt->execute();
 $reservations = $stmt->fetchAll();
-
-
 ?>
 
 <!DOCTYPE html>
@@ -56,17 +53,24 @@ $reservations = $stmt->fetchAll();
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
-
+        /* Base Styles included in your original code */
         .user-profile {
-            background: var(--card-bg);
+            background: var(--card-bg, #1e1e1e);
             padding: 10px 20px;
             border-radius: 30px;
             border: 1px solid #333;
             width: fit-content;
-            margin: 20px 0px ;
+            margin: 20px 0px;
+            display: inline-block;
         }
 
-        
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Zedt hadi bach y-wrapa f mobile */
+        }
+
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -75,12 +79,12 @@ $reservations = $stmt->fetchAll();
         }
 
         .stat-card {
-            background: var(--card-bg);
+            background: var(--card-bg, #1e1e1e);
             padding: 25px;
             border-radius: 15px;
-            border-top: 4px solid var(--primary);
+            border-top: 4px solid var(--primary, #d4af37);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            transition: var(--transition);
+            transition: transform 0.3s ease;
         }
 
         .stat-card:hover {
@@ -89,7 +93,7 @@ $reservations = $stmt->fetchAll();
 
         .stat-card h3 {
             font-size: 0.9rem;
-            color: var(--text-muted);
+            color: var(--text-muted, #888);
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 15px;
@@ -98,60 +102,53 @@ $reservations = $stmt->fetchAll();
         .stat-card p {
             font-size: 2.2rem;
             font-weight: 600;
-            color: var(--primary);
+            color: var(--primary, #d4af37);
+            margin: 0;
         }
 
-        
         .table-container {
-            background: var(--card-bg);
+            background: var(--card-bg, #1e1e1e);
             border-radius: 15px;
             padding: 30px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            overflow-x: auto;
+            overflow-x: auto; /* Hadi mohimma bzzaf l mobile */
+            -webkit-overflow-scrolling: touch; /* Smooth scroll f iOS */
         }
 
         .table-container h2 {
             margin-bottom: 25px;
             font-size: 1.4rem;
-            color: var(--text-light);
+            color: var(--text-light, #fff);
             font-family: 'Cinzel', serif;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 600px; /* Bach ma ytqjjech l'ktba f mobile */
         }
 
         th {
             text-align: left;
             padding: 15px;
             border-bottom: 2px solid #333;
-            color: var(--text-muted);
+            color: var(--text-muted, #888);
             font-weight: 600;
             text-transform: uppercase;
             font-size: 0.85rem;
+            white-space: nowrap;
         }
 
         td {
             padding: 15px;
             border-bottom: 1px solid #2a2a2a;
             font-size: 0.95rem;
+            white-space: nowrap; /* Bach text ma ythressch l star */
         }
 
         tr:hover td {
             background-color: rgba(255, 255, 255, 0.02);
         }
-
-        
-        .badge {
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        .badge-success { background: rgba(46, 204, 113, 0.15); color: var(--success); border: 1px solid var(--success); }
-        .badge-warning { background: rgba(212, 175, 55, 0.15); color: var(--primary); border: 1px solid var(--primary); }
 
         .btn-action {
             padding: 8px 15px;
@@ -161,19 +158,99 @@ $reservations = $stmt->fetchAll();
             font-size: 0.85rem;
             font-weight: 600;
             margin-right: 8px;
-            transition: var(--transition);
+            transition: all 0.3s ease;
             color: white;
+            text-decoration: none;
+            display: inline-block;
         }
 
         .btn-edit { background: #333; border: 1px solid #555; }
-        .btn-delete { background: var(--danger); }
+        .btn-delete { background: var(--danger, #e74c3c); }
 
-        .btn-edit:hover { background: var(--primary); color: black; border-color: var(--primary); }
+        .btn-edit:hover { background: var(--primary, #d4af37); color: black; border-color: var(--primary); }
         .btn-delete:hover { background: darkred; }
-        a{
-            text-decoration : none;
-        }
+        
+        a { text-decoration: none; }
 
+     /* =========================================
+   FORCED RESPONSIVE DESIGN (MOBILE & TABLET)
+   ========================================= */
+
+@media screen and (max-width: 992px) {
+    /* 1. N-forciw l-Body iwelli Column machi Row */
+    body {
+        display: flex !important;
+        flex-direction: column !important;
+        overflow-x: hidden !important;
+    }
+
+    /* 2. L-Sidebar yweli l-foq o yakhod l-3ard kaml */
+    .sidebar {
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        position: relative !important; /* Ila kanti dayr liha fixed, hadi ghat7yedha */
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 15px !important;
+        border-right: none !important;
+        border-bottom: 2px solid #333 !important;
+    }
+
+    /* L-Menu yweli Horizontal o yt-scrolla */
+    .sidebar nav {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+        gap: 15px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .sidebar nav a {
+        margin: 0 !important; /* N7iydo margin-top li dayr l-retour */
+    }
+
+    /* 3. L-Main Content yakhod l-Blassa li bqat */
+    .main-content {
+        width: 100% !important;
+        margin-left: 0 !important; /* Ila knti dayr margin-left 3la 9bl sidebar */
+        padding: 15px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 4. L-Header o User Profile */
+    .header-section {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+    }
+
+    .user-profile {
+        margin: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 5. Les Stats Cards ytzahmo mzyan */
+    .stats-grid {
+        grid-template-columns: 1fr !important; /* Kol card tched ster bo7dha */
+        gap: 15px !important;
+    }
+
+    /* 6. L-Tableau (Aham 7aja bach maykhserch l'ecran) */
+    .table-container {
+        width: 100% !important;
+        padding: 15px !important;
+        box-sizing: border-box !important;
+        overflow-x: auto !important; /* Scroll horizontal l-tableau */
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    table {
+        min-width: 700px !important; /* L-tableau yb9a chaded l-forma dyalo o tscrollih b sbe3k */
+    }
+}
     </style>
 </head>
 <body>
@@ -190,7 +267,6 @@ $reservations = $stmt->fetchAll();
             <a href="parametre.php" class="nav-link">Paramètres</a>
                         
             <a href="../index.php" class="nav-link" style="margin-top: 50px; color: var(--primary);">Retour au site</a>
-            
         </nav>
     </aside>
 
@@ -199,7 +275,7 @@ $reservations = $stmt->fetchAll();
         <header class="header-section">
             <h1>Vue d'ensemble</h1>
             <div class="user-profile">
-        <span>Connecté en tant que <strong><?= $_SESSION['username']?></strong></span>
+                <span>Connecté en tant que <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
             </div>
         </header>
 
@@ -210,11 +286,11 @@ $reservations = $stmt->fetchAll();
             </div>
             <div class="stat-card">
                 <h3>Chambres disponibles</h3>
-                <p><?= $rooms_nb['total']?></p>
+                <p><?= $rooms_nb['total'] ?></p>
             </div>
             <div class="stat-card">
                 <h3>Revenu du mois</h3>
-                <p><?= $revenueMois ?? 0 ?> DH</p>
+                <p><?= number_format($revenueMois ?? 0, 2, ',', ' ') ?> DH</p>
             </div>
         </section>
 
@@ -232,23 +308,22 @@ $reservations = $stmt->fetchAll();
                     </tr>
                 </thead>
                 <tbody>
-                <?php foreach($reservations as $res):?>
+                <?php foreach($reservations as $res): ?>
                     <tr>
-                        <td>#<?=$res['res_id'] ?></td>
-                        <td><?= $res['client_nom']?></td>
-                        <td><?= $res['room_num']?></td>
-                        <td><?= $res['date_debut']?></td>
-                        <td><?= $res['date_fin']?></td>
+                        <td>#<?= htmlspecialchars($res['res_id']) ?></td>
+                        <td><?= htmlspecialchars($res['client_nom']) ?></td>
+                        <td><?= htmlspecialchars($res['room_num']) ?></td>
+                        <td><?= htmlspecialchars($res['date_debut']) ?></td>
+                        <td><?= htmlspecialchars($res['date_fin']) ?></td>
                     
                         <td>
-
                             <a href="modifier.php?id=<?= $res['res_id'] ?>" class="btn-action btn-edit">Modifier</a>
                             <a href="Annuler.php?id=<?= $res['res_id'] ?>" 
                             class="btn-action btn-delete" 
                             onclick="return confirm('Voulez-vous vraiment annuler cette réservation ?')">Annuler</a>
                         </td>
                     </tr>
-                <?php endforeach;?>
+                <?php endforeach; ?>
                 </tbody>
             </table>
         </section>

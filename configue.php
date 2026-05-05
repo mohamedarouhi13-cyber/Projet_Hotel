@@ -1,18 +1,13 @@
 <?php
-
-$host = "localhost";
-$dbname = "hotel";
-$username = "root";
-$password = "";
+$host = "sql213.infinityfree.com";
+$dbname = "if0_41820243_hotel";
+$username = "if0_41820243";
+$password = "ferasse123";
 
 try {
-    $conn = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
-
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-
+    $conn = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
+    echo "Connected";
 } catch (PDOException $e) {
-    die("Echec de la connexion : " . $e->getMessage());
+    echo "Erreur : " . $e->getMessage();
 }
-
 ?>
