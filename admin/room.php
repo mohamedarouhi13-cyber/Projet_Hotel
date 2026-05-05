@@ -313,9 +313,9 @@ $rooms = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <div class="form-group">
                     <label>Type</label>
                     <select name="type" required>
-                        <option>Chambre Simple</option>
-                        <option>Chambre Double</option>
-                        <option>Suite Luxe</option>
+                        <option>Standard</option>
+                        <option>Suite</option>
+                        <option>Deluxe</option>
                         <option>Suite Sky</option>
                     </select>
                 </div>
