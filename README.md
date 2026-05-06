@@ -1,5 +1,5 @@
 
-<img src="./photo/affiche.png" alt="Affiche du projet" style="width:100%; border-radius:10px; margin-bottom:20px;">
+<img src="./photo/affiche.png" alt="Affiche du projet"  width="700">
 <p>
   Application web moderne de gestion hôtelière, développée en <strong>PHP (procédural)</strong> avec <strong>MySQL via PDO</strong>.  
   Ce projet met en avant une architecture simple, des performances optimisées et une interface utilisateur élégante.
