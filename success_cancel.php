@@ -89,7 +89,7 @@
             display: block;
     }
 }
-    /* Empêche le scroll horizontal et rend les images flexibles */
+     
 body {
     overflow-x: hidden;
 }
@@ -99,10 +99,10 @@ img {
     height: auto;
 }
 
-/* Fix pour le logo qui cache le texte sur mobile */
+ 
 @media (max-width: 768px) {
     .logo {
-        position: relative !important; /* Il n'est plus au-dessus du texte */
+        position: relative !important;  
         top: 0 !important;
         left: 0 !important;
         margin: 20px auto !important;

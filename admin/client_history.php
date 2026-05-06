@@ -13,7 +13,7 @@ if (!$id) {
     die("Client introuvable");
 }
 
-/* CLIENT */
+ 
 $stmt = $conn->prepare("SELECT * FROM clients WHERE id = ?");
 $stmt->execute([$id]);
 $client = $stmt->fetch();
@@ -22,7 +22,7 @@ if (!$client) {
     die("Client inexistant");
 }
 
-/* HISTORY */
+ 
 $sql = "SELECT r.*, rm.numero
         FROM reservations r
         JOIN rooms rm ON r.room_id = rm.id
@@ -49,14 +49,14 @@ $res = $stmt->fetchAll();
     background: #0f0f0f;
 }
 
-/* CENTER WRAPPER */
+ 
 body {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* MAIN */
+ 
 .main-content {
     width: 90%;
     max-width: 900px;
@@ -64,19 +64,19 @@ body {
 
 
 
-/* TABLE CARD */
+ 
 .table-wrapper {
     background: #1b1b1b;
     padding: 25px;
     border-radius: 15px;
 
-    /* BORDER SFER (yellow) */
+    
     border: 2px solid #f5c542;
 
     box-shadow: 0 10px 30px rgba(0,0,0,0.6);
 }
 
-/* TABLE */
+ 
 table {
     width: 100%;
     border-collapse: collapse;
@@ -88,7 +88,7 @@ th, td {
     border-bottom: 1px solid #333;
 }
 
-/* STATUS */
+ 
 .status {
     padding: 5px 10px;
     border-radius: 6px;
@@ -100,7 +100,7 @@ th, td {
 .aujourdhui { background: orange; }
 .futur { background: green; }
 
-/* BUTTON */
+ 
 .btn-action {
     display: block;
     width: fit-content;
@@ -120,24 +120,22 @@ th, td {
     background: #f5c542;
     color: #000;
 }
-/* =========================================
-   FORCED RESPONSIVE DESIGN (MOBILE & TABLET)
-   ========================================= */
+ 
 
 @media screen and (max-width: 992px) {
-    /* 1. N-forciw l-Body iwelli Column machi Row */
+    
     body {
         display: flex !important;
         flex-direction: column !important;
         overflow-x: hidden !important;
     }
 
-    /* 2. L-Sidebar yweli l-foq o yakhod l-3ard kaml */
+     
     .sidebar {
         width: 100% !important;
         height: auto !important;
         min-height: auto !important;
-        position: relative !important; /* Ila kanti dayr liha fixed, hadi ghat7yedha */
+        position: relative !important;  
         display: flex !important;
         flex-direction: column !important;
         padding: 15px !important;
@@ -145,7 +143,7 @@ th, td {
         border-bottom: 2px solid #333 !important;
     }
 
-    /* L-Menu yweli Horizontal o yt-scrolla */
+    
     .sidebar nav {
         display: flex !important;
         flex-direction: row !important;
@@ -156,18 +154,18 @@ th, td {
     }
 
     .sidebar nav a {
-        margin: 0 !important; /* N7iydo margin-top li dayr l-retour */
+        margin: 0 !important;  
     }
 
-    /* 3. L-Main Content yakhod l-Blassa li bqat */
+    
     .main-content {
         width: 100% !important;
-        margin-left: 0 !important; /* Ila knti dayr margin-left 3la 9bl sidebar */
+        margin-left: 0 !important;  
         padding: 15px !important;
         box-sizing: border-box !important;
     }
 
-    /* 4. L-Header o User Profile */
+     
     .header-section {
         flex-direction: column !important;
         align-items: flex-start !important;
@@ -180,23 +178,23 @@ th, td {
         box-sizing: border-box !important;
     }
 
-    /* 5. Les Stats Cards ytzahmo mzyan */
+ 
     .stats-grid {
-        grid-template-columns: 1fr !important; /* Kol card tched ster bo7dha */
+        grid-template-columns: 1fr !important;  
         gap: 15px !important;
     }
 
-    /* 6. L-Tableau (Aham 7aja bach maykhserch l'ecran) */
+ 
     .table-container {
         width: 100% !important;
         padding: 15px !important;
         box-sizing: border-box !important;
-        overflow-x: auto !important; /* Scroll horizontal l-tableau */
+        overflow-x: auto !important;  
         -webkit-overflow-scrolling: touch !important;
     }
 
     table {
-        min-width: 700px !important; /* L-tableau yb9a chaded l-forma dyalo o tscrollih b sbe3k */
+        min-width: 700px !important;  
     }
 }
 </style>

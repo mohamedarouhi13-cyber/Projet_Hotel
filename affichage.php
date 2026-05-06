@@ -102,7 +102,7 @@ $rooms = $stmt->fetchAll();
 
     header h1 {
         font-family: 'Cinzel', serif;
-        font-size: clamp(2.5rem, 8vw, 5rem); /* S'adapte à la taille de l'écran */
+        font-size: clamp(2.5rem, 8vw, 5rem);  
         letter-spacing: 5px;
         margin-bottom: 10px;
         text-transform: uppercase;

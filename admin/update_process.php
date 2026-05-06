@@ -113,24 +113,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             border-radius: 5px;
             font-weight: 600;
         }
-        /* =========================================
-   FORCED RESPONSIVE DESIGN (MOBILE & TABLET)
-   ========================================= */
-
+      
 @media screen and (max-width: 992px) {
-    /* 1. N-forciw l-Body iwelli Column machi Row */
+    
     body {
         display: flex !important;
         flex-direction: column !important;
         overflow-x: hidden !important;
     }
 
-    /* 2. L-Sidebar yweli l-foq o yakhod l-3ard kaml */
+    
     .sidebar {
         width: 100% !important;
         height: auto !important;
         min-height: auto !important;
-        position: relative !important; /* Ila kanti dayr liha fixed, hadi ghat7yedha */
+        position: relative !important; 
         display: flex !important;
         flex-direction: column !important;
         padding: 15px !important;
@@ -138,7 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         border-bottom: 2px solid #333 !important;
     }
 
-    /* L-Menu yweli Horizontal o yt-scrolla */
+    
     .sidebar nav {
         display: flex !important;
         flex-direction: row !important;
@@ -149,18 +146,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     .sidebar nav a {
-        margin: 0 !important; /* N7iydo margin-top li dayr l-retour */
+        margin: 0 !important; 
     }
 
-    /* 3. L-Main Content yakhod l-Blassa li bqat */
+   
     .main-content {
         width: 100% !important;
-        margin-left: 0 !important; /* Ila knti dayr margin-left 3la 9bl sidebar */
+        margin-left: 0 !important; 
         padding: 15px !important;
         box-sizing: border-box !important;
     }
 
-    /* 4. L-Header o User Profile */
+    
     .header-section {
         flex-direction: column !important;
         align-items: flex-start !important;
@@ -173,23 +170,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         box-sizing: border-box !important;
     }
 
-    /* 5. Les Stats Cards ytzahmo mzyan */
+    
     .stats-grid {
-        grid-template-columns: 1fr !important; /* Kol card tched ster bo7dha */
+        grid-template-columns: 1fr !important; 
         gap: 15px !important;
     }
 
-    /* 6. L-Tableau (Aham 7aja bach maykhserch l'ecran) */
+
     .table-container {
         width: 100% !important;
         padding: 15px !important;
         box-sizing: border-box !important;
-        overflow-x: auto !important; /* Scroll horizontal l-tableau */
+        overflow-x: auto !important;
         -webkit-overflow-scrolling: touch !important;
     }
 
     table {
-        min-width: 700px !important; /* L-tableau yb9a chaded l-forma dyalo o tscrollih b sbe3k */
+        min-width: 700px !important; 
     }
 }
     </style>

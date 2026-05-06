@@ -61,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         background-color: #f9f9f9;
     }
 
-    /* --- Hero Section --- */
+     
     .hero {
         min-height: 100vh;  
         padding: 60px 20px; 
@@ -98,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         transition: var(--transition);
     }
 
-    /* --- Search Container --- */
+    
     .search-container {
         background: var(--white);
         padding: 30px;
@@ -155,13 +155,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         background-color: var(--primary);
     }
 
-    /* --- Annulation Link --- */
+     
     a {
         text-decoration: none;
     }
 
     a p {
-        color: #ffeb3b; /* Jaune plus lisible sur le fond sombre */
+        color: #ffeb3b;  
         margin-top: 40px;
         font-weight: 600;
         text-decoration: underline;
@@ -172,7 +172,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         color: var(--white);
     }
 
-    /* --- Footer --- */
+    
     footer {
         background: var(--dark);
         color: var(--white);
@@ -181,7 +181,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         font-size: 0.9rem;
     }
 
-    /* --- Media Queries --- */
+     
     @media (max-width: 768px) {
         .logo {
             position: relative !important;

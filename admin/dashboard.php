@@ -53,7 +53,7 @@ $reservations = $stmt->fetchAll();
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Base Styles included in your original code */
+         
         .user-profile {
             background: var(--card-bg, #1e1e1e);
             padding: 10px 20px;
@@ -68,7 +68,7 @@ $reservations = $stmt->fetchAll();
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap; /* Zedt hadi bach y-wrapa f mobile */
+            flex-wrap: wrap;  
         }
 
         .stats-grid {
@@ -111,8 +111,8 @@ $reservations = $stmt->fetchAll();
             border-radius: 15px;
             padding: 30px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            overflow-x: auto; /* Hadi mohimma bzzaf l mobile */
-            -webkit-overflow-scrolling: touch; /* Smooth scroll f iOS */
+            overflow-x: auto;  
+            -webkit-overflow-scrolling: touch;  
         }
 
         .table-container h2 {
@@ -125,7 +125,7 @@ $reservations = $stmt->fetchAll();
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 600px; /* Bach ma ytqjjech l'ktba f mobile */
+            min-width: 600px;  
         }
 
         th {
@@ -143,7 +143,7 @@ $reservations = $stmt->fetchAll();
             padding: 15px;
             border-bottom: 1px solid #2a2a2a;
             font-size: 0.95rem;
-            white-space: nowrap; /* Bach text ma ythressch l star */
+            white-space: nowrap;  
         }
 
         tr:hover td {
@@ -172,24 +172,22 @@ $reservations = $stmt->fetchAll();
         
         a { text-decoration: none; }
 
-     /* =========================================
-   FORCED RESPONSIVE DESIGN (MOBILE & TABLET)
-   ========================================= */
+ 
 
 @media screen and (max-width: 992px) {
-    /* 1. N-forciw l-Body iwelli Column machi Row */
+     
     body {
         display: flex !important;
         flex-direction: column !important;
         overflow-x: hidden !important;
     }
 
-    /* 2. L-Sidebar yweli l-foq o yakhod l-3ard kaml */
+     
     .sidebar {
         width: 100% !important;
         height: auto !important;
         min-height: auto !important;
-        position: relative !important; /* Ila kanti dayr liha fixed, hadi ghat7yedha */
+        position: relative !important;  
         display: flex !important;
         flex-direction: column !important;
         padding: 15px !important;
@@ -197,7 +195,7 @@ $reservations = $stmt->fetchAll();
         border-bottom: 2px solid #333 !important;
     }
 
-    /* L-Menu yweli Horizontal o yt-scrolla */
+ 
     .sidebar nav {
         display: flex !important;
         flex-direction: row !important;
@@ -208,18 +206,18 @@ $reservations = $stmt->fetchAll();
     }
 
     .sidebar nav a {
-        margin: 0 !important; /* N7iydo margin-top li dayr l-retour */
+        margin: 0 !important;  
     }
 
-    /* 3. L-Main Content yakhod l-Blassa li bqat */
+     
     .main-content {
         width: 100% !important;
-        margin-left: 0 !important; /* Ila knti dayr margin-left 3la 9bl sidebar */
+        margin-left: 0 !important; 
         padding: 15px !important;
         box-sizing: border-box !important;
     }
 
-    /* 4. L-Header o User Profile */
+    
     .header-section {
         flex-direction: column !important;
         align-items: flex-start !important;
@@ -232,23 +230,23 @@ $reservations = $stmt->fetchAll();
         box-sizing: border-box !important;
     }
 
-    /* 5. Les Stats Cards ytzahmo mzyan */
+     
     .stats-grid {
-        grid-template-columns: 1fr !important; /* Kol card tched ster bo7dha */
+        grid-template-columns: 1fr !important;  
         gap: 15px !important;
     }
 
-    /* 6. L-Tableau (Aham 7aja bach maykhserch l'ecran) */
+   
     .table-container {
         width: 100% !important;
         padding: 15px !important;
         box-sizing: border-box !important;
-        overflow-x: auto !important; /* Scroll horizontal l-tableau */
+        overflow-x: auto !important;  
         -webkit-overflow-scrolling: touch !important;
     }
 
     table {
-        min-width: 700px !important; /* L-tableau yb9a chaded l-forma dyalo o tscrollih b sbe3k */
+        min-width: 700px !important;  
     }
 }
     </style>

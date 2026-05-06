@@ -15,7 +15,7 @@ require "configue.php";
         --bg-overlay: rgba(0, 0, 0, 0.8);
         --primary: #ff3b3b;
         --text: #ffffff;
-        --radius: 30px; /* Mo7id l-input o l-bouton */
+        --radius: 30px;  
     }
 
     * {
@@ -28,7 +28,7 @@ require "configue.php";
         font-family: 'Segoe UI', Arial, sans-serif;
         min-height: 100vh;
         
-        /* Tashi7 l-flexbox bach l-header o footer ykono m9adin */
+ 
         display: flex;
         flex-direction: column; 
         justify-content: center;
@@ -39,7 +39,7 @@ require "configue.php";
         color: var(--text);
     }
 
-    /* Logo Positioning */
+     
     .logo {
         position: absolute;
         top: 20px;
@@ -113,10 +113,10 @@ require "configue.php";
         padding: 20px;
         font-size: 14px;
         background: rgba(0,0,0,0.3);
-        margin-top: auto; /* Kif3 l-footer l-teht gha3 */
+        margin-top: auto;  
     }
 
-    /* Tashi7 Responsive f wahed l-makan */
+ 
     @media (max-width: 768px) {
         .logo {
             position: relative;
@@ -127,7 +127,7 @@ require "configue.php";
         }
 
         body {
-            justify-content: flex-start; /* Bach n-scrolliw f telfon */
+            justify-content: flex-start;  
         }
 
         .container {

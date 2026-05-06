@@ -8,12 +8,12 @@ if (!isset($_SESSION['username'])) {
     exit();
 }
 
-/* TEST IMPORTANT */
+
 if (!isset($conn)) {
     die("CONNECTION ERROR: configue.php not loaded correctly");
 }
 
-/* FILTER */
+
 $filter = $_GET['filter'] ?? 'toutes';
 
 $where = "";
@@ -24,7 +24,7 @@ if ($filter == "aujourdhui") {
     $where = "WHERE r.date_fin < CURDATE()";
 }
 
-/* QUERY */
+
 $sql = "SELECT r.id, c.nom, ch.numero,
                r.date_debut, r.date_fin
         FROM reservations r
@@ -33,7 +33,7 @@ $sql = "SELECT r.id, c.nom, ch.numero,
         $where
         ORDER BY r.date_debut ASC";
 
-// delete
+
 if (isset($_GET['delete'])) {
     $id = $_GET['delete'];
 
@@ -132,7 +132,7 @@ $result = $stmt->fetchAll();
     white-space: nowrap;
 }
 
-/* DELETE BUTTON */
+
 .delete {
     color: #ff4d4d;
     border: 1px solid #ff4d4d;
@@ -145,7 +145,7 @@ $result = $stmt->fetchAll();
     box-shadow: 0 0 10px rgba(255, 77, 77, 0.4);
 }
 
-/* UPDATE BUTTON */
+
 .update {
     color: #f5c542;
     border: 1px solid #f5c542;
@@ -157,24 +157,22 @@ $result = $stmt->fetchAll();
     color: #000;
     box-shadow: 0 0 10px rgba(245, 197, 66, 0.4);
 }
-/* =========================================
-   FORCED RESPONSIVE DESIGN (MOBILE & TABLET)
-   ========================================= */
+
 
 @media screen and (max-width: 992px) {
-    /* 1. N-forciw l-Body iwelli Column machi Row */
+  
     body {
         display: flex !important;
         flex-direction: column !important;
         overflow-x: hidden !important;
     }
+ 
 
-    /* 2. L-Sidebar yweli l-foq o yakhod l-3ard kaml */
     .sidebar {
         width: 100% !important;
         height: auto !important;
         min-height: auto !important;
-        position: relative !important; /* Ila kanti dayr liha fixed, hadi ghat7yedha */
+        position: relative !important; 
         display: flex !important;
         flex-direction: column !important;
         padding: 15px !important;
@@ -182,7 +180,7 @@ $result = $stmt->fetchAll();
         border-bottom: 2px solid #333 !important;
     }
 
-    /* L-Menu yweli Horizontal o yt-scrolla */
+    
     .sidebar nav {
         display: flex !important;
         flex-direction: row !important;
@@ -193,18 +191,18 @@ $result = $stmt->fetchAll();
     }
 
     .sidebar nav a {
-        margin: 0 !important; /* N7iydo margin-top li dayr l-retour */
+        margin: 0 !important; 
     }
 
-    /* 3. L-Main Content yakhod l-Blassa li bqat */
+    
     .main-content {
         width: 100% !important;
-        margin-left: 0 !important; /* Ila knti dayr margin-left 3la 9bl sidebar */
+        margin-left: 0 !important; 
         padding: 15px !important;
         box-sizing: border-box !important;
     }
 
-    /* 4. L-Header o User Profile */
+    
     .header-section {
         flex-direction: column !important;
         align-items: flex-start !important;
@@ -217,23 +215,23 @@ $result = $stmt->fetchAll();
         box-sizing: border-box !important;
     }
 
-    /* 5. Les Stats Cards ytzahmo mzyan */
+     
     .stats-grid {
-        grid-template-columns: 1fr !important; /* Kol card tched ster bo7dha */
+        grid-template-columns: 1fr !important;  
         gap: 15px !important;
     }
 
-    /* 6. L-Tableau (Aham 7aja bach maykhserch l'ecran) */
+     
     .table-container {
         width: 100% !important;
         padding: 15px !important;
         box-sizing: border-box !important;
-        overflow-x: auto !important; /* Scroll horizontal l-tableau */
+        overflow-x: auto !important;  
         -webkit-overflow-scrolling: touch !important;
     }
 
     table {
-        min-width: 700px !important; /* L-tableau yb9a chaded l-forma dyalo o tscrollih b sbe3k */
+        min-width: 700px !important;  
     }
 }
     </style>
@@ -241,7 +239,7 @@ $result = $stmt->fetchAll();
 
 <body>
 
-<!-- Sidebar -->
+
 <aside class="sidebar">
     <div class="sidebar-header">
         <h2>Sky Admin</h2>
@@ -256,21 +254,21 @@ $result = $stmt->fetchAll();
     </nav>
 </aside>
 
-<!-- Main -->
+
 <main class="main-content">
 
     <div class="header-section">
         <h1>Registre des Réservations</h1>
     </div>
 
-    <!-- FILTERS -->
+    
     <div class="filter-tabs">
         <a href="?filter=toutes" class="tab <?= ($filter=='toutes')?'active':'' ?>">Toutes</a>
         <a href="?filter=aujourdhui" class="tab <?= ($filter=='aujourdhui')?'active':'' ?>">Aujourd'hui</a>
         <a href="?filter=passe" class="tab <?= ($filter=='passe')?'active':'' ?>">Déjà passé</a>
     </div>
 
-    <!-- TABLE -->
+  
     <div class="table-wrapper">
         <table>
             <thead>

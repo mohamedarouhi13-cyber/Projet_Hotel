@@ -78,7 +78,7 @@
        
         @media (max-width: 600px) {
         .logo {
-            position: static; /* Le logo reprend sa place normale dans le flux */
+            position: static; 
             margin: 20px auto;
             display: block;
         }
