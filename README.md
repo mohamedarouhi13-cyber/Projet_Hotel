@@ -24,7 +24,6 @@
     <li> JavaScript</li>
   </ul>
 </div>
-
 <div class="section card">
   <h2> Points forts</h2>
   <ul>
