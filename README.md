@@ -1,42 +1,42 @@
+![Sky Hotel — PHP · MySQL · PDO · JavaScript](readme-cover.svg)
 
-<img src="./photo/affiche.png" alt="Affiche du projet"  width="100%">
-<p>
-  Application web moderne de gestion hôtelière, développée en <strong>PHP (procédural)</strong> avec <strong>MySQL via PDO</strong>.  
-  Ce projet met en avant une architecture simple, des performances optimisées et une interface utilisateur élégante.
-</p>
+# Sky Hotel
 
-<div class="section card">
-  <h2> Fonctionnalités clés</h2>
-  <ul>
-    <li> <strong>Dashboard Admin</strong> : statistiques dynamiques (solde total, nouveaux clients, chambres disponibles)</li>
-    <li> Requêtes SQL avancées (<strong>Double JOIN</strong>) pour relier les données entre tables</li>
-    <li> Interface responsive moderne avec <strong>CSS Grid & Flexbox</strong></li>
-    <li> Sécurité avec <strong>requêtes préparées PDO</strong> (protection contre les injections SQL)</li>
-  </ul>
-</div>
+De la recherche d’une chambre au suivi du séjour, Sky Hotel relie le site de réservation à un espace de gestion. Projet réalisé en équipe de trois.
 
-<div class="section card">
-  <h2> Stack Technique</h2>
-  <ul>
-    <li> PHP (procédural)</li>
-    <li> MySQL (PDO)</li>
-    <li> HTML5 / CSS3 (Grid & Flexbox)</li>
-    <li> JavaScript</li>
-  </ul>
-</div>
-<div class="section card">
-  <h2> Points forts</h2>
-  <ul>
-    <li> Code structuré et lisible</li>
-    <li> Logique métier proche des cas réels</li>
-    <li> Interface claire et expérience utilisateur fluide</li>
-    <li> Bonne gestion des données avec SQL avancé</li>
-  </ul>
-</div>
+![Sélection de chambres Sky Hotel](readme-preview.png)
 
-<div class="section card">
-  <h2>👨‍💻 Auteurs</h2>
-  <p>
-    Projet réalisé par une équipe de 3 développeurs passionnés, avec une approche orientée pratique et professionnalisation.
-  </p>
-</div>
+## Deux parcours pour une même réservation
+
+| Voyageur | Réception |
+| --- | --- |
+| Filtrer les chambres depuis [l’accueil](index.php) | Consulter les [chambres](admin/room.php) |
+| Effectuer une [réservation](book.php) | Retrouver le séjour dans [la liste](admin/reservations.php) |
+| Demander une annulation | Consulter [l’historique client](admin/client_history.php) |
+
+## Modèle de données
+
+Le fichier [hotel_db.sql](hotel_db.sql) définit quatre tables. Une réservation relie un client à une chambre. Les comptes de gestion disposent de leur propre table `admin`.
+
+```mermaid
+erDiagram
+    clients ||--o{ reservations : effectue
+    rooms ||--o{ reservations : concerne
+```
+
+## Installation locale
+
+1. Activer PHP avec `pdo_mysql` et démarrer MySQL.
+2. Créer une base **vide** nommée `hotel_db` et y importer `hotel_db.sql` avec phpMyAdmin.
+3. Adapter la connexion de `configue.php` à cet environnement local. Garder ses identifiants hors du dépôt.
+4. Depuis la racine, démarrer le serveur PHP.
+
+```sh
+php -S 127.0.0.1:8080
+```
+
+[Accueil](http://127.0.0.1:8080/) · [Connexion du personnel](http://127.0.0.1:8080/admin/login.php)
+
+**Test manuel** — Réserver une chambre avec des coordonnées fictives, puis contrôler les dates et la chambre associée dans la liste des réservations. Tester ensuite le parcours d’annulation.
+
+[Voir l’affiche originale du projet](photo/affiche.png)
